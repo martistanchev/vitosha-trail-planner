@@ -49,5 +49,21 @@ namespace VitoshaRouter.Domain
 
             return (finalTime, finalDifficulty, effort);
         }
+        public static double CalculateNaismithMinutes(double lengthMeters, double elevationChangeMeters)
+        {
+            if (lengthMeters <= 0)
+            {
+                return 0.0;
+            }
+
+            double lengthKm = lengthMeters / 1000.0;
+            double horizontalMinutes = (lengthKm / 5.0) * 60.0;
+            double climbMinutes = elevationChangeMeters > 0
+                ? (elevationChangeMeters / 100.0) * 10.0
+                : 0.0;
+
+            return horizontalMinutes + climbMinutes;
+        }
     }
 }
+
