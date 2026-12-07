@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+	  <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
@@ -22,7 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\VitoshaRouter.Domain\VitoshaRouter.Domain.csproj" />
     <ProjectReference Include="..\..\src\VitoshaRouter.Application\VitoshaRouter.Application.csproj" />
-    <ProjectReference Include="..\..\src\VitoshaRouter.Infrastructure\VitoshaRouter.Infrastructure.csproj" />
+   
   </ItemGroup>
 
 </Project>

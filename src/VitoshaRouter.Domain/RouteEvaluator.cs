@@ -1,4 +1,5 @@
 ﻿using System;
+using VitoshaRouter.Domain.Models;
 
 namespace VitoshaRouter.Domain
 {
@@ -49,5 +50,60 @@ namespace VitoshaRouter.Domain
 
             return (finalTime, finalDifficulty, effort);
         }
+        public static double CalculateNaismithMinutes(double lengthMeters, double elevationChangeMeters)
+        {
+            if (lengthMeters <= 0)
+            {
+                return 0.0;
+            }
+
+            double lengthKm = lengthMeters / 1000.0;
+            double horizontalMinutes = (lengthKm / 5.0) * 60.0;
+            double climbMinutes = elevationChangeMeters > 0
+                ? (elevationChangeMeters / 100.0) * 10.0
+                : 0.0;
+
+            return horizontalMinutes + climbMinutes;
+        }
+        public static (double terrainCoefficient, double baseDifficulty) GetTerrainProfile(TrailClass trailClass)
+        {
+            return trailClass switch
+            {
+                TrailClass.TrackOrPaved => (1.00, 1.5),
+                TrailClass.ForestPathBelow1800m => (1.15, 3.0),
+                TrailClass.RockyOrRidgeAbove1800m => (1.35, 4.5),
+                TrailClass.DemandingAlpine => (1.60, 6.0),
+                _ => (1.15, 3.0)
+            };
+        }
+
+        public static DynamicEdgeMetrics EvaluateEdgeMetrics(Edge edge, WeatherData weather)
+        {
+            var (kTer, dBase) = GetTerrainProfile(edge.TrailClass);
+            double kMeteo = CalculateMeteoCoefficient(
+                weather.PrecipitationMmPerHour,
+                weather.WindSpeedMetersPerSec,
+                weather.TemperatureCelsius,
+                edge.IsExposedRidge);
+
+            double lengthKm = edge.LengthMeters / 1000.0;
+            double slope = edge.LengthMeters > 0 ? edge.ElevationDeltaMeters / edge.LengthMeters : edge.Slope;
+
+            double v0 = CalculateToblerSpeed(slope);
+            double baseTimeMinutes = v0 > 0 ? (lengthKm / v0) * 60.0 : 0.0;
+
+            double timeMinutes = baseTimeMinutes * kTer * kMeteo;
+
+            double rawDifficulty = dBase
+                + (12.0 * Math.Abs(slope))
+                + (2.0 * (kTer - 1.0))
+                + (2.5 * (kMeteo - 1.0));
+
+            double difficultyIndex = Math.Clamp(rawDifficulty, 1.0, 10.0);
+            double effortWeight = timeMinutes * (1.0 + 0.2 * difficultyIndex);
+
+            return new DynamicEdgeMetrics(timeMinutes, difficultyIndex, effortWeight);
+        }
     }
 }
+
