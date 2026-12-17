@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 80" preserveAspectRatio="none">
+    <path
+        d="M0 74 31 69 70 55 95 51 149 57 170 56 210 45 252 30 277 28 325 40 347 42 397 33 450 16 465 15 501 23 554 32 591 30 646 18 674 12 726 15 784 12 832 7 862 3V88H-4V74"
+        fill="#6a9c78"
+        fill-opacity="0.2"
+        stroke="#286047"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+    />
+</svg>

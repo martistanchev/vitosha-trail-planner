@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "Хижа Алеко",
+        "category": "hut",
+        "latitude": 42.5829,
+        "longitude": 23.2921,
+        "elevationMeters": 1810,
+        "nearestNodeId": 154
+    },
+    {
+        "id": 2,
+        "name": "Черни връх",
+        "category": "peak",
+        "latitude": 42.5630927,
+        "longitude": 23.2793407,
+        "elevationMeters": 2290,
+        "nearestNodeId": 280
+    },
+    {
+        "id": 3,
+        "name": "Малък Резен",
+        "category": "peak",
+        "latitude": 42.5727353,
+        "longitude": 23.2886901,
+        "elevationMeters": 2182.4,
+        "nearestNodeId": 195
+    },
+    {
+        "id": 4,
+        "name": "Голям Резен",
+        "category": "peak",
+        "latitude": 42.564861,
+        "longitude": 23.290052,
+        "elevationMeters": 2278.2,
+        "nearestNodeId": 220
+    }
+]

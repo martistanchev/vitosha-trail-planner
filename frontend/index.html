@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+
+    <title>Vitosha Explorer</title>
+
+    <link rel="icon" href="./assets/icons/vitosha.svg">
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <script defer src="./js/locale.js"></script>
+    <script defer src="./js/theme.js"></script>
+    <script defer src="./js/main.js"></script>
+</head>
+
+<body>
+    <header class="panel header">
+        <h1>
+            <span class="logo" aria-hidden="true"></span>
+            Vitosha Explorer
+        </h1>
+
+        <button
+            class="icon-button settings-button"
+            id="settings-button"
+            type="button"
+            popovertarget="settings"
+            aria-label="Settings"
+            data-label="settings"
+        >
+            <span class="icon settings-icon" aria-hidden="true"></span>
+        </button>
+
+        <section
+            class="panel settings"
+            id="settings"
+            popover
+            aria-labelledby="settings-title"
+        >
+            <div class="section-head">
+                <h2 id="settings-title" data-text="settings">Settings</h2>
+
+                <button
+                    class="icon-button"
+                    type="button"
+                    popovertarget="settings"
+                    popovertargetaction="hide"
+                    aria-label="Close settings"
+                    data-label="close"
+                >
+                    <span class="icon close-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <label>
+                <span data-text="language">Language</span>
+                <select id="language">
+                    <option value="auto" data-text="browser">Browser default</option>
+                    <option value="bg" lang="bg">Български</option>
+                    <option value="en" lang="en">English</option>
+                </select>
+            </label>
+
+            <label>
+                <span data-text="appearance">Theme</span>
+                <select id="theme">
+                    <option value="auto" data-text="auto">Automatic</option>
+                    <option value="light" data-text="light">Light</option>
+                    <option value="dark" data-text="dark">Dark</option>
+                    <option value="system" data-text="system">System default</option>
+                </select>
+            </label>
+
+            <div id="auto-settings">
+                <p class="hint" id="daylight" role="status"></p>
+
+                <button
+                    class="text-button"
+                    id="location"
+                    type="button"
+                    data-text="locate"
+                >
+                    Use local sunrise and sunset
+                </button>
+            </div>
+        </section>
+    </header>
+
+    <main>
+        <!-- map -->
+        <section class="map" aria-label="Illustrative map" data-label="map">
+            <div id="map">leeflet placeholder, to do</div>
+        </section>
+
+        <!-- planner -->
+        <form class="panel planner" id="planner">
+            <div class="section-head">
+                <h2 data-text="newRoute">New route</h2>
+
+                <button
+                    class="icon-button reset"
+                    type="reset"
+                    aria-label="Reset fields"
+                    data-label="reset"
+                >
+                    <span class="icon reset-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <div class="points">
+                <label class="point">
+                    <span data-text="start">Starting point</span>
+                    <select id="start-point" name="startNodeId" required>
+                        <option value="154" data-text="aleko">Aleko Hut</option>
+                        <option value="280" data-text="cherni">Cherni Vrah</option>
+                        <option value="195" data-text="smallRezen">Malak Rezen</option>
+                    </select>
+                </label>
+
+                <label class="point destination">
+                    <span data-text="end">Destination</span>
+                    <select id="end-point" name="endNodeId" required>
+                        <option value="280" data-text="cherni">Cherni Vrah</option>
+                        <option value="154" data-text="aleko">Aleko Hut</option>
+                        <option value="220" data-text="bigRezen">Golyam Rezen</option>
+                    </select>
+                </label>
+            </div>
+
+            <details class="waypoints" id="waypoints">
+                <summary class="text-button">
+                    <span class="icon plus-icon" aria-hidden="true"></span>
+                    <span data-text="waypoint">Add waypoint</span>
+                </summary>
+
+                <label>
+                    <span data-text="stop">Waypoint</span>
+                    <select name="mandatoryNodeIds">
+                        <option value="" data-text="selectPoint">Choose a point</option>
+                        <option value="195" data-text="smallRezen">Malak Rezen</option>
+                        <option value="220" data-text="bigRezen">Golyam Rezen</option>
+                    </select>
+                </label>
+            </details>
+
+            <div class="limits">
+                <label>
+                    <span data-text="timeLimit">Time limit</span>
+                    <span class="number-field">
+                        <input
+                            id="max-time"
+                            name="maxTimeMinutes"
+                            type="number"
+                            min="15"
+                            max="1440"
+                            value="180"
+                            required
+                        >
+                        <span data-text="minutes">min</span>
+                    </span>
+                </label>
+
+                <label>
+                    <span data-text="difficultyLimit">Max. difficulty</span>
+                    <span class="number-field">
+                        <input
+                            id="max-difficulty"
+                            name="maxDifficultyIndex"
+                            type="number"
+                            min="1"
+                            max="10"
+                            step="0.1"
+                            value="6"
+                            required
+                        >
+                        <span>/ 10</span>
+                    </span>
+                </label>
+            </div>
+
+            <fieldset>
+                <legend data-text="optimize">Optimise for</legend>
+
+                <label>
+                    <input type="radio" name="mode" value="0" checked>
+                    <span data-text="fastest">Minimum time</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="mode" value="1">
+                    <span data-text="easiest">Minimum effort</span>
+                </label>
+            </fieldset>
+
+            <button
+                class="primary"
+                id="plan-route"
+                type="submit"
+            >
+                <span class="icon route-icon" aria-hidden="true"></span>
+                <span data-text="find">Find route</span>
+            </button>
+        </form>
+
+        <!-- results -->
+        <section id="results" aria-labelledby="route-title">
+            <h2 class="mobile-title" id="route-title" data-text="route">
+                Aleko Hut – Cherni Vrah
+            </h2>
+
+            <dl class="panel stats" id="statistics">
+                <div>
+                    <dt data-text="distance">Distance</dt>
+                    <dd>
+                        <span class="icon distance-icon" aria-hidden="true"></span>
+                        <span data-text="distanceValue">4.8 km</span>
+                    </dd>
+                </div>
+
+                <div>
+                    <dt data-text="duration">Time</dt>
+                    <dd>
+                        <span class="icon time-icon" aria-hidden="true"></span>
+                        <span data-text="timeValue">105 min</span>
+                    </dd>
+                </div>
+
+                <div>
+                    <dt data-text="difficulty">Difficulty</dt>
+                    <dd>
+                        <span class="icon difficulty-icon" aria-hidden="true"></span>
+                        <span data-text="difficultyValue">5.2/10</span>
+                    </dd>
+                </div>
+            </dl>
+
+            <!-- elevation -->
+            <details class="panel profile" id="profile">
+                <summary>
+                    <strong data-text="profile">Elevation profile</strong>
+
+                    <span class="elevation" aria-hidden="true"></span>
+
+                    <span class="icon chevron-icon" aria-hidden="true"></span>
+                </summary>
+
+                <div class="altitudes">
+                    <span data-text="startHeight">1,810 m</span>
+                    <span data-text="endHeight">2,290 m</span>
+                </div>
+
+                <canvas id="elevation-chart" hidden></canvas>
+            </details>
+
+            <!-- api results -->
+            <output id="total-effort" hidden></output>
+            <div id="weather" hidden></div>
+            <div id="warnings" role="status" hidden></div>
+
+            <button
+                class="text-button edit"
+                id="edit"
+                type="button"
+                data-text="edit"
+            >
+                Edit route
+            </button>
+        </section>
+
+        <p id="diagnostics" role="status" data-text="demo" hidden>
+            This preview always shows the sample route.
+        </p>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+.woodland {
+    -webkit-mask-image: url('./woodland.svg');
+    mask-image: url('./woodland.svg');
+}
+
+.contours {
+    -webkit-mask-image: url('./contours.svg');
+    mask-image: url('./contours.svg');
+}
+
+.streams {
+    -webkit-mask-image: url('./streams.svg');
+    mask-image: url('./streams.svg');
+}
+
+.paths {
+    -webkit-mask-image: url('./paths.svg');
+    mask-image: url('./paths.svg');
+}
+
+.tracks {
+    -webkit-mask-image: url('./tracks.svg');
+    mask-image: url('./tracks.svg');
+}

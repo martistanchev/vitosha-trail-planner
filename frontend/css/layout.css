@@ -1,0 +1,256 @@
+/* base */
+body {
+    display: grid;
+    grid-template-areas:
+        "header stats"
+        "planner map"
+        "profile profile";
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 88px 1fr auto;
+    column-gap: 1.55vw;
+    height: 100dvh;
+    padding: 2.2vw;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+main,
+#results {
+    display: contents;
+}
+
+.header,
+.settings,
+.planner {
+    width: 26vw;
+    min-width: 334px;
+    max-width: 382px;
+}
+
+.header,
+.header h1,
+.section-head {
+    display: flex;
+    align-items: center;
+}
+
+.header,
+.section-head {
+    justify-content: space-between;
+}
+
+.section-head .icon-button {
+    margin: -8px;
+}
+
+/* header */
+.header {
+    grid-area: header;
+    height: 72px;
+    padding: 0 12px 0 24px;
+}
+
+.header h1 {
+    gap: 12px;
+}
+
+.logo {
+    width: 37px;
+    height: 30px;
+}
+
+/* settings */
+.settings {
+    position: fixed;
+    top: 88px;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    height: auto;
+    max-height: max-content;
+    margin: 2.2vw;
+    padding: 24px;
+    overflow: auto;
+    border: 0;
+}
+
+.settings:popover-open {
+    display: grid;
+    gap: 16px;
+}
+
+.settings .text-button {
+    margin-top: 8px;
+    text-align: left;
+}
+
+/* map */
+.map,
+#diagnostics {
+    grid-area: map;
+    margin-top: 1.55vw;
+}
+
+.map {
+    display: grid;
+    min-height: 0;
+}
+
+#map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* planner */
+.planner {
+    grid-area: planner;
+    align-self: start;
+    min-height: 0;
+    max-height: 100%;
+    padding: 24px;
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.planner .section-head {
+    margin-bottom: 20px;
+}
+
+.points {
+    display: grid;
+    gap: 16px;
+}
+
+.point {
+    position: relative;
+}
+
+.point select {
+    padding-left: 38px;
+}
+
+.point::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: 16px;
+    bottom: 17px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.waypoints {
+    margin: 4px 0 12px;
+}
+
+.waypoints[open] .icon {
+    transform: rotate(45deg);
+}
+
+.limits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 12px;
+}
+
+.planner fieldset {
+    margin: 20px 0;
+}
+
+.planner legend {
+    margin-bottom: 8px;
+}
+
+.planner fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* results */
+.mobile-title,
+.edit {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-area: stats;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    height: 88px;
+}
+
+.stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 4px;
+}
+
+.stats dt {
+    font-size: 13px;
+}
+
+.stats dd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+#diagnostics {
+    align-self: start;
+    justify-self: start;
+    max-width: 100%;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 7px;
+}
+
+/* elevation */
+.profile {
+    grid-area: profile;
+    margin-top: 1.55vw;
+}
+
+.profile summary {
+    display: grid;
+    grid-template-columns: 155px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    min-height: 76px;
+    padding: 12px 24px;
+}
+
+.elevation {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.altitudes {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 68px 16px 203px;
+    font-size: 12px;
+}
+
+.profile[open] .elevation {
+    height: 96px;
+}
+
+.profile[open] .icon {
+    transform: rotate(180deg);
+}

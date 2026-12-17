@@ -1,0 +1,273 @@
+/* fonts */
+@font-face {
+    font-family: Inter;
+    src: url('../assets/fonts/Inter-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url('../assets/fonts/Inter-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* base */
+html {
+    color-scheme: light;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    background-color: #e2ebd9;
+}
+
+body,
+.settings,
+.planner fieldset label,
+select,
+.number-field {
+    color: #20372d;
+}
+
+label,
+legend,
+.hint,
+#map,
+.section-head .icon-button,
+.number-field span,
+.stats dt,
+.profile .icon,
+.altitudes {
+    color: #566a60;
+}
+
+.panel,
+#results,
+#diagnostics {
+    background-color: #fff;
+    box-shadow:
+        0 2px 6px #19311f0c,
+        0 7px 26px #14281b0b;
+}
+
+.panel {
+    outline: 1px solid #2038271c;
+}
+
+.logo {
+    color: #286047;
+}
+
+.settings::backdrop {
+    background-color: #081b1333;
+}
+
+/* form */
+select,
+.number-field {
+    background-color: #fff;
+    border: 1px solid #ccd7cf;
+}
+
+select {
+    background-image:
+        linear-gradient(45deg, transparent 47%, #566a60 48% 68%, transparent 69%),
+        linear-gradient(-45deg, transparent 47%, #566a60 48% 68%, transparent 69%);
+}
+
+input[type="radio"] {
+    accent-color: #286047;
+}
+
+:focus-visible,
+.number-field:focus-within {
+    outline: 3px solid #53896a;
+    outline-offset: 2px;
+}
+
+.text-button,
+.stats .icon {
+    color: #286047;
+}
+
+.primary {
+    color: #fff;
+    background-color: #275b42;
+}
+
+.point::before {
+    background-color: #275b42;
+}
+
+.destination::before {
+    background-color: #b64f37;
+}
+
+/* results */
+.stats > div + div {
+    border-left: 1px solid #e0e7e1;
+}
+
+.elevation {
+    background-image: url('../assets/images/elevation.svg');
+}
+
+/* dark */
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+    background-color: #253b33;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .settings,
+[data-theme="dark"] .planner fieldset label,
+[data-theme="dark"] select,
+[data-theme="dark"] .number-field {
+    color: #eff6ef;
+}
+
+[data-theme="dark"] label,
+[data-theme="dark"] legend,
+[data-theme="dark"] .hint,
+[data-theme="dark"] #map,
+[data-theme="dark"] .section-head .icon-button,
+[data-theme="dark"] .number-field span,
+[data-theme="dark"] .stats dt,
+[data-theme="dark"] .profile .icon,
+[data-theme="dark"] .altitudes {
+    color: #b0c3b9;
+}
+
+[data-theme="dark"] .panel,
+[data-theme="dark"] #results,
+[data-theme="dark"] #diagnostics {
+    background-color: #192822;
+    box-shadow: 0 4px 20px #0003;
+}
+
+[data-theme="dark"] .panel {
+    outline-color: #e6fff517;
+}
+
+[data-theme="dark"] .logo {
+    color: #add8b7;
+}
+
+/* dark form */
+[data-theme="dark"] select,
+[data-theme="dark"] .number-field {
+    background-color: #20332b;
+    border-color: #44594e;
+}
+
+[data-theme="dark"] select {
+    background-image:
+        linear-gradient(45deg, transparent 47%, #b0c3b9 48% 68%, transparent 69%),
+        linear-gradient(-45deg, transparent 47%, #b0c3b9 48% 68%, transparent 69%);
+}
+
+[data-theme="dark"] input[type="radio"] {
+    accent-color: #add8b7;
+}
+
+[data-theme="dark"] :focus-visible,
+[data-theme="dark"] .number-field:focus-within {
+    outline-color: #b1dbb9;
+}
+
+[data-theme="dark"] .text-button,
+[data-theme="dark"] .stats .icon {
+    color: #add8b7;
+}
+
+[data-theme="dark"] .primary {
+    color: #143522;
+    background-color: #abdbb9;
+}
+
+[data-theme="dark"] .point::before {
+    background-color: #9cddb2;
+}
+
+[data-theme="dark"] .destination::before {
+    background-color: #ff977e;
+}
+
+/* dark results */
+[data-theme="dark"] .stats > div + div {
+    border-color: #354a40;
+}
+
+[data-theme="dark"] .elevation {
+    background-image: url('../assets/images/elevation-dark.svg');
+}
+
+/* hover */
+@media (hover: hover) {
+    .primary:hover {
+        background-color: #194632;
+    }
+
+    .icon-button:hover {
+        color: #286047;
+        background-color: #edf4ee;
+    }
+
+    select:hover,
+    .number-field:hover {
+        border-color: #286047;
+    }
+
+    [data-theme="dark"] .primary:hover {
+        background-color: #c8efd1;
+    }
+
+    [data-theme="dark"] .icon-button:hover {
+        color: #add8b7;
+        background-color: #2b4237;
+    }
+
+    [data-theme="dark"] select:hover,
+    [data-theme="dark"] .number-field:hover {
+        border-color: #add8b7;
+    }
+}
+
+/* mobile */
+@media (max-width: 760px) {
+    .panel.header {
+        color: #fff;
+        background-color: #213e31;
+    }
+
+    .planner::before,
+    #results::before {
+        background-color: #ccd7cf;
+    }
+
+    .profile summary {
+        border-top: 1px solid #e0e7e1;
+    }
+
+    [data-theme="dark"] .header {
+        background-color: #12201b;
+    }
+
+    [data-theme="dark"] .planner::before,
+    [data-theme="dark"] #results::before {
+        background-color: #44594e;
+    }
+
+    [data-theme="dark"] .profile summary {
+        border-color: #354a40;
+    }
+}
