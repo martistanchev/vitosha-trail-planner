@@ -1,53 +1,143 @@
 function getPreference(key, options) {
-    try {
-        const value = localStorage.getItem('vitosha.' + key);
-        return options.includes(value) ? value : 'auto';
-    } catch {
-        return 'auto';
-    }
+  try {
+    const value = localStorage.getItem("vitosha." + key);
+    return options.includes(value) ? value : "auto";
+  } catch {
+    return "auto";
+  }
 }
 
 function savePreference(key, value) {
-        localStorage.setItem('vitosha.' + key, value);
+  localStorage.setItem("vitosha." + key, value);
 }
 
-/* to do: replace handlers when planner connected */
 function initPreview() {
-    const form = document.getElementById('planner');
-    const message = document.getElementById('diagnostics');
-    const edit = document.getElementById('edit');
-    const mobile = window.matchMedia('(max-width: 760px)');
+  const form = document.getElementById("planner");
+  const message = document.getElementById("diagnostics");
+  const button = document.getElementById("plan-route");
+  const edit = document.getElementById("edit");
+  const mobile = window.matchMedia("(max-width: 760px)");
 
-    function showPlanner() {
-        document.body.classList.remove('show-result');
-        message.hidden = true;
+  let controller;
+
+  // stats still use sample data
+  document.getElementById("profile").hidden = !useMocks;
+
+  function showMessage(key, value = "") {
+    message.dataset.text = key;
+    message.dataset.value = value;
+    translateText(message);
+    message.hidden = false;
+
+    if (mobile.matches) {
+      message.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function showRouteError(result) {
+    const {
+      errorCode,
+      minPossibleTimeMinutes,
+      minRequiredDifficultyThreshold,
+    } = result;
+
+    if (errorCode === "INVALID_REQUEST") {
+      showMessage("invalidRequest");
+    } else if (
+      errorCode === "TIME_LIMIT_EXCEEDED" &&
+      minPossibleTimeMinutes != null
+    ) {
+      showMessage("timeExceeded", Math.ceil(minPossibleTimeMinutes));
+    } else if (
+      errorCode === "DIFFICULTY_EXCEEDED" &&
+      minRequiredDifficultyThreshold != null
+    ) {
+      const difficulty = Math.ceil(minRequiredDifficultyThreshold * 2) / 2;
+      showMessage("difficultyExceeded", difficulty);
+    } else {
+      showMessage("noRoute");
+    }
+  }
+
+  function showPlanner() {
+    controller?.abort();
+
+    routeLine.remove();
+
+    results.hidden = true;
+    message.hidden = true;
+
+    document.body.classList.remove("show-result");
+
+    map.invalidateSize({ pan: false });
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (button.disabled) return;
+
+    const request = getRouteRequest();
+
+    if (request.startNodeId === request.endNodeId) {
+      showWaypointHint("sameEndpoints");
+      pointFields.end.focus();
+      return;
     }
 
-    form.addEventListener('submit', (event) => {
-        event.preventDefault();
+    showPlanner();
 
-        if (mobile.matches) {
-            document.body.classList.add('show-result');
-            edit.focus({ preventScroll: true });
-            window.scrollTo(0, 0);
-        } else {
-            message.hidden = false;
-        }
-    });
+    controller = new AbortController();
+    button.disabled = true;
+    showMessage("planning");
 
-    form.addEventListener('reset', () => {
-        document.getElementById('waypoints').open = false;
-        showPlanner();
-    });
+    try {
+      const result = await planRoute(request, controller.signal);
 
-    form.addEventListener('input', showPlanner);
+      if (!result.isSuccess) {
+        showRouteError(result);
+        return;
+      }
 
-    edit.addEventListener('click', () => {
-        showPlanner();
-        document.getElementById('start-point').focus({ preventScroll: true });
-    });
+      renderResults(result);
 
-    mobile.addEventListener('change', showPlanner);
+      showMessage(useMocks ? "demo" : "routeReady");
+
+      if (mobile.matches) {
+        document.body.classList.add("show-result");
+        edit.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+
+      renderRoute(map, result.pathNodes, mobile.matches);
+    } catch (error) {
+      if (error.name === "AbortError") return;
+
+      showPlanner();
+
+      console.error(error);
+      showMessage("routeFailed");
+    } finally {
+      controller = null;
+      button.disabled = false;
+    }
+  });
+
+  form.addEventListener("reset", () => {
+    document.getElementById("waypoints").open = false;
+    showPlanner();
+  });
+
+  form.addEventListener("input", showPlanner);
+
+  edit.addEventListener("click", () => {
+    showPlanner();
+    document.getElementById("start-point").focus({ preventScroll: true });
+  });
+
+  mobile.addEventListener("change", () => {
+    if (!controller) showPlanner();
+  });
 }
 
 initLanguage();
@@ -57,13 +147,17 @@ initPreview();
 const map = initMap();
 
 async function loadPois() {
-    try {
-        const pois = await getPois();
+  try {
+    const pois = await getPois();
 
-        renderPois(map, pois);
-    } catch (error) {
-        console.error(error);
-    }
+    populateDropdowns(pois);
+
+    const markers = renderPois(map, pois);
+
+    initPointSelection(markers);
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 loadPois();

@@ -211,6 +211,35 @@ html[data-theme="dark"] {
     background-image: url('../assets/images/elevation-dark.svg');
 }
 
+/* map markers */
+.poi-marker {
+    cursor: pointer;
+    display: block;
+    background-color: currentColor;
+    -webkit-mask: url('../assets/icons/pointer.svg') center / contain no-repeat;
+    mask: url('../assets/icons/pointer.svg') center / contain no-repeat;
+    background-color: #8b8b8b;
+    box-shadow: 10px 10px 10px #12201b;
+}
+
+.poi-marker.is-start {
+    background-color: #00a31b;
+}
+
+.poi-marker.is-end {
+    background-color: #ff0000;
+}
+
+.poi-marker.is-stop {
+    background-color: #ffee00;
+}
+
+/* route */
+#map .leaflet-overlay-pane {
+    stroke: #275b42;
+    stroke-width: 5px;
+}
+
 /* hover */
 @media (hover: hover) {
     .primary:hover {
