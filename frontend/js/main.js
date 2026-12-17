@@ -60,8 +60,11 @@ async function loadPois() {
     try {
         const pois = await getPois();
 
-        renderPois(map, pois);
         populateDropdowns(pois);
+
+        const markers = renderPois(map, pois);
+
+        initPointSelection(markers);
     } catch (error) {
         console.error(error);
     }
