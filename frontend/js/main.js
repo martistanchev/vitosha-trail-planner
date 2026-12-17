@@ -53,3 +53,5 @@ function initPreview() {
 initLanguage();
 initTheme();
 initPreview();
+
+const map = initMap();

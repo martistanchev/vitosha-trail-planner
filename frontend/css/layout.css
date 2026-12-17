@@ -1,13 +1,9 @@
 /* base */
 body {
-    display: grid;
-    grid-template-areas:
-        "header stats"
-        "planner map"
-        "profile profile";
-    grid-template-columns: auto 1fr;
-    grid-template-rows: 88px 1fr auto;
-    column-gap: 1.55vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     height: 100dvh;
     padding: 2.2vw;
     overflow: hidden;
@@ -45,7 +41,7 @@ main,
 
 /* header */
 .header {
-    grid-area: header;
+    flex-shrink: 0;
     height: 72px;
     padding: 0 12px 0 24px;
 }
@@ -66,8 +62,6 @@ main,
     left: 0;
     right: auto;
     bottom: 0;
-    height: auto;
-    max-height: max-content;
     margin: 2.2vw;
     padding: 24px;
     overflow: auto;
@@ -75,7 +69,8 @@ main,
 }
 
 .settings:popover-open {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
 }
 
@@ -85,29 +80,33 @@ main,
 }
 
 /* map */
-.map,
-#diagnostics {
-    grid-area: map;
-    margin-top: 1.55vw;
-}
-
 .map {
-    display: grid;
-    min-height: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
 }
 
 #map {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+#map .leaflet-top.leaflet-left {
+    left: auto;
+    right: 12px;
+    top: 40%;
 }
 
 /* planner */
 .planner {
-    grid-area: planner;
-    align-self: start;
     min-height: 0;
-    max-height: 100%;
+    margin: 16px 0;
     padding: 24px;
     overflow: auto;
     scrollbar-width: thin;
@@ -118,7 +117,8 @@ main,
 }
 
 .points {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
 }
 
@@ -150,10 +150,13 @@ main,
 }
 
 .limits {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
+    display: flex;
+    align-items: flex-end;
     gap: 12px;
+}
+
+.limits label {
+    flex: 1;
 }
 
 .planner fieldset {
@@ -166,6 +169,7 @@ main,
 
 .planner fieldset label {
     display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 8px;
     padding: 4px 0;
@@ -180,17 +184,20 @@ main,
 }
 
 .stats {
-    display: grid;
-    grid-area: stats;
-    grid-template-columns: 1fr 1fr 1fr;
+    position: absolute;
+    display: flex;
     align-items: center;
+    width: 55%;
     height: 88px;
+    top: 2.2vw;
+    right: 2.2vw;
 }
 
 .stats > div {
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
+    flex: 1;
     gap: 4px;
 }
 
@@ -209,9 +216,10 @@ main,
 }
 
 #diagnostics {
-    align-self: start;
-    justify-self: start;
-    max-width: 100%;
+    position: absolute;
+    top: 140px;
+    right: 2.2vw;
+    max-width: 50%;
     padding: 8px 12px;
     font-size: 13px;
     border-radius: 7px;
@@ -219,20 +227,26 @@ main,
 
 /* elevation */
 .profile {
-    grid-area: profile;
-    margin-top: 1.55vw;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: auto;
 }
 
 .profile summary {
-    display: grid;
-    grid-template-columns: 155px 1fr auto;
+    display: flex;
     align-items: center;
     gap: 24px;
     min-height: 76px;
     padding: 12px 24px;
 }
 
+.profile summary strong {
+    width: 155px;
+    flex-shrink: 0;
+}
+
 .elevation {
+    flex: 1;
     width: 100%;
     min-width: 0;
     height: 40px;
