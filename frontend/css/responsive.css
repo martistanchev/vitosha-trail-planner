@@ -1,7 +1,6 @@
 /* large desktop */
 @media (min-width: 1640px) {
     body {
-        column-gap: 26px;
         padding: 36px;
     }
 
@@ -9,18 +8,15 @@
         margin: 36px;
     }
 
-    .map,
-    .profile,
-    #diagnostics {
-        margin-top: 26px;
+    .stats {
+        top: 36px;
+        right: 36px;
     }
 }
 
 /* small desktop & tablet */
 @media (max-height: 790px), (max-width: 1000px) {
     body {
-        grid-template-rows: 76px 1fr auto;
-        column-gap: 14px;
         padding: 16px;
     }
 
@@ -49,11 +45,6 @@
     .settings {
         top: 76px;
         margin: 16px;
-    }
-
-    .map,
-    #diagnostics {
-        margin-top: 10px;
     }
 
     /* planner */
@@ -92,15 +83,19 @@
 
     /* results */
     .stats {
+        width: 52%;
         height: 72px;
+        top: 16px;
+        right: 16px;
     }
 
     .stats dd {
         font-size: 20px;
     }
 
-    .profile {
-        margin-top: 14px;
+    #diagnostics {
+        top: 104px;
+        right: 16px;
     }
 
     .profile summary {
@@ -131,7 +126,6 @@
 
 /* mobile */
 @media (max-width: 760px) {
-    body,
     main {
         display: flex;
         flex-direction: column;
@@ -197,15 +191,26 @@
 
     /* map */
     .map {
+        position: relative;
         flex: 1;
+        height: auto;
         min-height: 210px;
-        margin-top: 0;
+        z-index: 0;
+    }
+
+    #map .leaflet-top.leaflet-left {
+        top: 12px;
+        right: 12px;
     }
 
     /* planner */
     #results,
     .show-result .planner {
         display: none;
+    }
+
+    .planner {
+        margin: 0;
     }
 
     .planner,
@@ -256,6 +261,11 @@
         display: block;
     }
 
+    .stats,
+    #diagnostics {
+        position: static;
+    }
+
     .stats {
         height: 68px;
         margin: 8px 0;
@@ -270,11 +280,14 @@
     }
 
     .profile summary {
-        display: flex;
         flex-wrap: wrap;
         gap: 8px;
         padding: 8px 0;
         font-size: 13px;
+    }
+
+    .profile summary strong {
+        width: auto;
     }
 
     .profile .icon {
@@ -282,6 +295,7 @@
     }
 
     .elevation {
+        flex: 0 0 100%;
         height: 52px;
         order: 1;
     }

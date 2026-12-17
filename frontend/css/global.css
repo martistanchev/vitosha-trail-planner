@@ -71,7 +71,8 @@ fieldset {
 }
 
 label {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 4px;
     min-width: 0;
 }
@@ -227,6 +228,14 @@ input[type="radio"] {
     padding: 8px 16px;
     font-weight: 700;
     border-radius: 7px;
+}
+
+.leaflet-container a {
+    color: #000;
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: transparent;
 }
 
 @media (hover: hover) {

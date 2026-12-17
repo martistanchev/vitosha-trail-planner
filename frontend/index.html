@@ -9,51 +9,37 @@
     <title>Vitosha Explorer</title>
 
     <link rel="icon" href="./assets/icons/vitosha.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="./css/global.css">
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/theme.css">
     <link rel="stylesheet" href="./css/responsive.css">
 
+    <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <script defer src="./js/locale.js"></script>
     <script defer src="./js/theme.js"></script>
+    <script defer src="./js/api.js"></script>
+    <script defer src="./js/map.js"></script>
     <script defer src="./js/main.js"></script>
 </head>
 
 <body>
     <header class="panel header">
-        <h1>
-            <span class="logo" aria-hidden="true"></span>
-            Vitosha Explorer
-        </h1>
+        <h1> <span class="logo" aria-hidden="true"></span> Vitosha Explorer </h1>
 
-        <button
-            class="icon-button settings-button"
-            id="settings-button"
-            type="button"
-            popovertarget="settings"
-            aria-label="Settings"
-            data-label="settings"
-        >
+        <button class="icon-button settings-button" id="settings-button" type="button" popovertarget="settings"
+            aria-label="Settings" data-label="settings">
             <span class="icon settings-icon" aria-hidden="true"></span>
         </button>
 
-        <section
-            class="panel settings"
-            id="settings"
-            popover
-            aria-labelledby="settings-title"
-        >
+        <section class="panel settings" id="settings" popover aria-labelledby="settings-title">
             <div class="section-head">
                 <h2 id="settings-title" data-text="settings">Settings</h2>
 
-                <button
-                    class="icon-button"
-                    type="button"
-                    popovertarget="settings"
-                    popovertargetaction="hide"
-                    aria-label="Close settings"
-                    data-label="close"
-                >
+                <button class="icon-button" type="button" popovertarget="settings" popovertargetaction="hide"
+                    aria-label="Close settings" data-label="close">
                     <span class="icon close-icon" aria-hidden="true"></span>
                 </button>
             </div>
@@ -80,12 +66,7 @@
             <div id="auto-settings">
                 <p class="hint" id="daylight" role="status"></p>
 
-                <button
-                    class="text-button"
-                    id="location"
-                    type="button"
-                    data-text="locate"
-                >
+                <button class="text-button" id="location" type="button" data-text="locate">
                     Use local sunrise and sunset
                 </button>
             </div>
@@ -94,8 +75,8 @@
 
     <main>
         <!-- map -->
-        <section class="map" aria-label="Illustrative map" data-label="map">
-            <div id="map">leeflet placeholder, to do</div>
+        <section class="map" aria-label="Map" data-label="map">
+            <div id="map"></div>
         </section>
 
         <!-- planner -->
@@ -103,12 +84,7 @@
             <div class="section-head">
                 <h2 data-text="newRoute">New route</h2>
 
-                <button
-                    class="icon-button reset"
-                    type="reset"
-                    aria-label="Reset fields"
-                    data-label="reset"
-                >
+                <button class="icon-button reset" type="reset" aria-label="Reset fields" data-label="reset">
                     <span class="icon reset-icon" aria-hidden="true"></span>
                 </button>
             </div>
@@ -153,15 +129,8 @@
                 <label>
                     <span data-text="timeLimit">Time limit</span>
                     <span class="number-field">
-                        <input
-                            id="max-time"
-                            name="maxTimeMinutes"
-                            type="number"
-                            min="15"
-                            max="1440"
-                            value="180"
-                            required
-                        >
+                        <input id="max-time" name="maxTimeMinutes" type="number" min="15" max="1440" value="180"
+                            required>
                         <span data-text="minutes">min</span>
                     </span>
                 </label>
@@ -169,16 +138,8 @@
                 <label>
                     <span data-text="difficultyLimit">Max. difficulty</span>
                     <span class="number-field">
-                        <input
-                            id="max-difficulty"
-                            name="maxDifficultyIndex"
-                            type="number"
-                            min="1"
-                            max="10"
-                            step="0.1"
-                            value="6"
-                            required
-                        >
+                        <input id="max-difficulty" name="maxDifficultyIndex" type="number" min="1" max="10" step="0.1"
+                            value="6" required>
                         <span>/ 10</span>
                     </span>
                 </label>
@@ -198,11 +159,7 @@
                 </label>
             </fieldset>
 
-            <button
-                class="primary"
-                id="plan-route"
-                type="submit"
-            >
+            <button class="primary" id="plan-route" type="submit">
                 <span class="icon route-icon" aria-hidden="true"></span>
                 <span data-text="find">Find route</span>
             </button>
@@ -263,12 +220,7 @@
             <div id="weather" hidden></div>
             <div id="warnings" role="status" hidden></div>
 
-            <button
-                class="text-button edit"
-                id="edit"
-                type="button"
-                data-text="edit"
-            >
+            <button class="text-button edit" id="edit" type="button" data-text="edit">
                 Edit route
             </button>
         </section>
