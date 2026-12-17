@@ -22,6 +22,7 @@
     <script defer src="./js/theme.js"></script>
     <script defer src="./js/api.js"></script>
     <script defer src="./js/map.js"></script>
+    <script defer src="./js/planner.js"></script>
     <script defer src="./js/main.js"></script>
 </head>
 
@@ -92,20 +93,12 @@
             <div class="points">
                 <label class="point">
                     <span data-text="start">Starting point</span>
-                    <select id="start-point" name="startNodeId" required>
-                        <option value="154" data-text="aleko">Aleko Hut</option>
-                        <option value="280" data-text="cherni">Cherni Vrah</option>
-                        <option value="195" data-text="smallRezen">Malak Rezen</option>
-                    </select>
+                    <select id="start-point" name="startNodeId" required></select>
                 </label>
 
                 <label class="point destination">
                     <span data-text="end">Destination</span>
-                    <select id="end-point" name="endNodeId" required>
-                        <option value="280" data-text="cherni">Cherni Vrah</option>
-                        <option value="154" data-text="aleko">Aleko Hut</option>
-                        <option value="220" data-text="bigRezen">Golyam Rezen</option>
-                    </select>
+                    <select id="end-point" name="endNodeId" required></select>
                 </label>
             </div>
 
@@ -119,8 +112,6 @@
                     <span data-text="stop">Waypoint</span>
                     <select name="mandatoryNodeIds">
                         <option value="" data-text="selectPoint">Choose a point</option>
-                        <option value="195" data-text="smallRezen">Malak Rezen</option>
-                        <option value="220" data-text="bigRezen">Golyam Rezen</option>
                     </select>
                 </label>
             </details>

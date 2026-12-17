@@ -61,6 +61,7 @@ async function loadPois() {
         const pois = await getPois();
 
         renderPois(map, pois);
+        populateDropdowns(pois);
     } catch (error) {
         console.error(error);
     }
