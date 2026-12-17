@@ -23,6 +23,7 @@
     <script defer src="./js/api.js"></script>
     <script defer src="./js/map.js"></script>
     <script defer src="./js/planner.js"></script>
+    <script defer src="./js/results.js"></script>
     <script defer src="./js/main.js"></script>
 </head>
 
@@ -157,17 +158,15 @@
         </form>
 
         <!-- results -->
-        <section id="results" aria-labelledby="route-title">
-            <h2 class="mobile-title" id="route-title" data-text="route">
-                Aleko Hut – Cherni Vrah
-            </h2>
+        <section id="results" aria-labelledby="route-title" hidden>
+            <h2 class="mobile-title" id="route-title" data-text="route"></h2>
 
             <dl class="panel stats" id="statistics">
                 <div>
                     <dt data-text="distance">Distance</dt>
                     <dd>
                         <span class="icon distance-icon" aria-hidden="true"></span>
-                        <span data-text="distanceValue">4.8 km</span>
+                        <span data-text="distanceValue"></span>
                     </dd>
                 </div>
 
@@ -175,7 +174,7 @@
                     <dt data-text="duration">Time</dt>
                     <dd>
                         <span class="icon time-icon" aria-hidden="true"></span>
-                        <span data-text="timeValue">105 min</span>
+                        <span data-text="timeValue"></span>
                     </dd>
                 </div>
 
@@ -183,7 +182,7 @@
                     <dt data-text="difficulty">Difficulty</dt>
                     <dd>
                         <span class="icon difficulty-icon" aria-hidden="true"></span>
-                        <span data-text="difficultyValue">5.2/10</span>
+                        <span data-text="difficultyValue"></span>
                     </dd>
                 </div>
             </dl>

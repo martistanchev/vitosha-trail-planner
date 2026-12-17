@@ -49,6 +49,7 @@ function createPoiPopup(poi, marker) {
         button.className = 'text-button';
         button.dataset.text = role;
         button.textContent = copy[role];
+        button.disabled = !canSelectPoint(role, poi.nearestNodeId);
 
         button.addEventListener('click', () => {
             selectPoint(role, poi.nearestNodeId);

@@ -21,7 +21,7 @@ function initPreview() {
   let controller;
 
   // stats still use sample data
-  document.getElementById("results").hidden = !useMocks;
+  document.getElementById("profile").hidden = !useMocks;
 
   function showMessage(key, value = "") {
     message.dataset.text = key;
@@ -35,13 +35,23 @@ function initPreview() {
   }
 
   function showRouteError(result) {
-    const { errorCode, minPossibleTimeMinutes, minRequiredDifficultyThreshold } = result;
+    const {
+      errorCode,
+      minPossibleTimeMinutes,
+      minRequiredDifficultyThreshold,
+    } = result;
 
     if (errorCode === "INVALID_REQUEST") {
       showMessage("invalidRequest");
-    } else if (errorCode === "TIME_LIMIT_EXCEEDED" && minPossibleTimeMinutes != null) {
+    } else if (
+      errorCode === "TIME_LIMIT_EXCEEDED" &&
+      minPossibleTimeMinutes != null
+    ) {
       showMessage("timeExceeded", Math.ceil(minPossibleTimeMinutes));
-    } else if (errorCode === "DIFFICULTY_EXCEEDED" && minRequiredDifficultyThreshold != null) {
+    } else if (
+      errorCode === "DIFFICULTY_EXCEEDED" &&
+      minRequiredDifficultyThreshold != null
+    ) {
       const difficulty = Math.ceil(minRequiredDifficultyThreshold * 2) / 2;
       showMessage("difficultyExceeded", difficulty);
     } else {
@@ -49,16 +59,18 @@ function initPreview() {
     }
   }
 
-function showPlanner() {
-  controller?.abort();
+  function showPlanner() {
+    controller?.abort();
 
-  routeLine.remove();
+    routeLine.remove();
 
-  document.body.classList.remove("show-result");
-  message.hidden = true;
+    results.hidden = true;
+    message.hidden = true;
 
-  map.invalidateSize({ pan: false });
-}
+    document.body.classList.remove("show-result");
+
+    map.invalidateSize({ pan: false });
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -66,18 +78,14 @@ function showPlanner() {
     if (button.disabled) return;
 
     const request = getRouteRequest();
-    const isRoundTrip = request.startNodeId === request.endNodeId;
 
-    if (isRoundTrip && request.mandatoryNodeIds.length === 0) {
-      waypoints.open = true;
-
-      showWaypointHint("roundTrip");
-      pointFields.stop.focus();
-
+    if (request.startNodeId === request.endNodeId) {
+      showWaypointHint("sameEndpoints");
+      pointFields.end.focus();
       return;
     }
 
-    routeLine.remove();
+    showPlanner();
 
     controller = new AbortController();
     button.disabled = true;
@@ -85,23 +93,27 @@ function showPlanner() {
 
     try {
       const result = await planRoute(request, controller.signal);
-      console.log(result);
 
       if (!result.isSuccess) {
         showRouteError(result);
         return;
       }
 
+      renderResults(result);
+
       showMessage(useMocks ? "demo" : "routeReady");
 
-      if (mobile.matches && useMocks) {
+      if (mobile.matches) {
         document.body.classList.add("show-result");
         edit.focus({ preventScroll: true });
         window.scrollTo(0, 0);
       }
+
       renderRoute(map, result.pathNodes, mobile.matches);
     } catch (error) {
       if (error.name === "AbortError") return;
+
+      showPlanner();
 
       console.error(error);
       showMessage("routeFailed");

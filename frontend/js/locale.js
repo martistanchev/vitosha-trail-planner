@@ -51,9 +51,9 @@ const translations = {
         distance: 'Distance',
         duration: 'Time',
         difficulty: 'Difficulty',
-        distanceValue: '4.8 km',
-        timeValue: '105 min',
-        difficultyValue: '5.2/10',
+        distanceValue: '{value} km',
+        timeValue: '{value} min',
+        difficultyValue: '{value}/10',
         profile: 'Elevation profile',
         edit: 'Edit route',
         demo: 'This preview always shows the sample route.'
@@ -110,9 +110,9 @@ const translations = {
         distance: 'Разстояние',
         duration: 'Време',
         difficulty: 'Трудност',
-        distanceValue: '4,8 км',
-        timeValue: '105 мин.',
-        difficultyValue: '5,2/10',
+        distanceValue: '{value} км',
+        timeValue: '{value} мин.',
+        difficultyValue: '{value}/10',
         profile: 'Височинен профил',
         edit: 'Промени маршрута',
         demo: 'В този изглед се показва само примерният маршрут.'
@@ -134,10 +134,18 @@ function getBrowserLanguage() {
 }
 
 function translateText(element) {
-    const copy = translations[document.documentElement.lang];
-    const text = copy[element.dataset.text];
+    const language = document.documentElement.lang;
+    const text = translations[language][element.dataset.text];
 
-    element.textContent = text.replace('{value}', element.dataset.value ?? '');
+    let value = element.dataset.value ?? '';
+
+    if (value !== '' && Number.isFinite(Number(value))) {
+        value = Number(value).toLocaleString(language, {
+            maximumFractionDigits: 1
+        });
+    }
+
+    element.textContent = text.replace('{value}', value);
 }
 
 function initLanguage() {

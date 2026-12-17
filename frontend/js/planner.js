@@ -13,14 +13,14 @@ const pointFields = {
 
 Object.assign(translations.en, {
     removeStop: 'Remove waypoint',
-    roundTrip: 'Add at least one waypoint for a round trip.',
+    sameEndpoints: 'Choose different starting and ending points.',
     stopLimit: 'You can add up to five waypoints.',
     pointUsed: 'This point is already part of your route.'
 });
 
 Object.assign(translations.bg, {
     removeStop: 'Премахни междинната точка',
-    roundTrip: 'За кръгов маршрут добави поне една междинна точка.',
+    sameEndpoints: 'Избери различни начална и крайна точка.',
     stopLimit: 'Можеш да добавиш до пет междинни точки.',
     pointUsed: 'Тази точка вече е част от маршрута.'
 });
@@ -38,6 +38,7 @@ waypoints.after(waypointHint);
 
 function populateDropdowns(pois) {
     const { start, end, stop } = pointFields;
+    const endIndex = pois.findIndex((poi) => poi.nearestNodeId !== pois[0].nearestNodeId);
 
     start.replaceChildren();
     end.replaceChildren();
@@ -45,17 +46,21 @@ function populateDropdowns(pois) {
 
     waypointList.replaceChildren();
 
+    if (endIndex === -1) {
+        end.add(new Option('—', '', true, true));
+    }
+
     pois.forEach((poi, index) => {
         start.add(new Option(poi.name, poi.nearestNodeId, index === 0, index === 0));
-        end.add(new Option(poi.name, poi.nearestNodeId, index === 1, index === 1));
+        end.add(new Option(poi.name, poi.nearestNodeId, index === endIndex, index === endIndex));
         stop.add(new Option(poi.name, poi.nearestNodeId));
     });
 }
 
 function getWaypointIds() {
-    return new FormData(plannerForm)
-        .getAll('mandatoryNodeIds')
-        .map(Number);
+    const inputs = waypointList.querySelectorAll('input[name="mandatoryNodeIds"]');
+
+    return Array.from(inputs, (input) => Number(input.value));
 }
 
 function showWaypointHint(key) {
@@ -70,7 +75,7 @@ function showWaypointHint(key) {
     }
 }
 
-function addWaypoint(option) {
+function addWaypoint(option, updatePoints) {
     const row = document.createElement('div');
     const name = document.createElement('span');
     const input = document.createElement('input');
@@ -103,6 +108,7 @@ function addWaypoint(option) {
 
     remove.addEventListener('click', () => {
         row.remove();
+        updatePoints();
 
         plannerForm.dispatchEvent(new Event('input', {
             bubbles: true
@@ -132,13 +138,10 @@ function initPointSelection(markers) {
         // disable already selected points
         [start, end, stop].forEach((field) => {
             Array.from(field.options).forEach((option) => {
-                const isEndpoint =
-                    option.value === start.value ||
-                    option.value === end.value;
-
                 option.disabled = option.value !== '' && (
                     ids.includes(Number(option.value)) ||
-                    (field === stop && isEndpoint)
+                    (field !== start && option.value === start.value) ||
+                    (field !== end && option.value === end.value)
                 );
             });
         });
@@ -147,20 +150,26 @@ function initPointSelection(markers) {
         markers.forEach(({ marker, nodeId }) => {
             const icon = marker.getElement();
 
+            if (!icon) return;
+
             icon.classList.toggle('is-start', start.value === nodeId);
             icon.classList.toggle('is-end', end.value === nodeId);
             icon.classList.toggle('is-stop', ids.includes(Number(nodeId)));
+
+            if (marker.isPopupOpen()) {
+                marker.getPopup().update();
+            }
         });
     }
 
     plannerForm.addEventListener('input', (event) => {
-        if (![plannerForm, start, end, stop].includes(event.target)) return;
+        if (![start, end, stop].includes(event.target)) return;
 
         if (event.target === stop && stop.value) {
             const option = stop.selectedOptions[0];
 
             if (!stop.disabled && !option.disabled) {
-                addWaypoint(option);
+                addWaypoint(option, updatePoints);
             }
 
             stop.value = '';
@@ -188,16 +197,21 @@ function initPointSelection(markers) {
     updatePoints();
 }
 
+function canSelectPoint(role, nodeId) {
+    const field = pointFields[role];
+    const value = String(nodeId);
+
+    if (field.disabled || field.value === value) return false;
+
+    return Array.from(field.options).some(
+        (option) => option.value === value && !option.disabled
+    );
+}
+
 function selectPoint(role, nodeId) {
     const field = pointFields[role];
 
-    const option = Array.from(field.options).find(
-        (item) => item.value === String(nodeId)
-    );
-
-    if (!option) return;
-
-    if (field.disabled || option.disabled) {
+    if (!canSelectPoint(role, nodeId)) {
         showWaypointHint(field.disabled ? 'stopLimit' : 'pointUsed');
         return;
     }
@@ -206,7 +220,7 @@ function selectPoint(role, nodeId) {
         waypoints.open = true;
     }
 
-    field.value = option.value;
+    field.value = String(nodeId);
 
     field.dispatchEvent(new Event('input', {
         bubbles: true
