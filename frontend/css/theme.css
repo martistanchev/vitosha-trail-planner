@@ -234,6 +234,12 @@ html[data-theme="dark"] {
     background-color: #ffee00;
 }
 
+/* route */
+#map .leaflet-overlay-pane {
+    stroke: #275b42;
+    stroke-width: 5px;
+}
+
 /* hover */
 @media (hover: hover) {
     .primary:hover {

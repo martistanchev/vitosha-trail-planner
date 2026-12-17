@@ -49,11 +49,16 @@ function initPreview() {
     }
   }
 
-  function showPlanner() {
-    controller?.abort();
-    document.body.classList.remove("show-result");
-    message.hidden = true;
-  }
+function showPlanner() {
+  controller?.abort();
+
+  routeLine.remove();
+
+  document.body.classList.remove("show-result");
+  message.hidden = true;
+
+  map.invalidateSize({ pan: false });
+}
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -71,6 +76,8 @@ function initPreview() {
 
       return;
     }
+
+    routeLine.remove();
 
     controller = new AbortController();
     button.disabled = true;
@@ -92,6 +99,7 @@ function initPreview() {
         edit.focus({ preventScroll: true });
         window.scrollTo(0, 0);
       }
+      renderRoute(map, result.pathNodes, mobile.matches);
     } catch (error) {
       if (error.name === "AbortError") return;
 
