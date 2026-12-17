@@ -55,3 +55,15 @@ initTheme();
 initPreview();
 
 const map = initMap();
+
+async function loadPois() {
+    try {
+        const pois = await getPois();
+
+        renderPois(map, pois);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadPois();

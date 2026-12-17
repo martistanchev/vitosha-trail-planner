@@ -230,6 +230,14 @@ input[type="radio"] {
     border-radius: 7px;
 }
 
+.leaflet-container a {
+    color: #000;
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: transparent;
+}
+
 @media (hover: hover) {
     .text-button:hover {
         text-decoration: underline;

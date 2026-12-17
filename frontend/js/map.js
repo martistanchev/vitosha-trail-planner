@@ -8,3 +8,21 @@ function initMap() {
 
     return map;
 }
+
+function renderPois(map, pois) {
+    pois.forEach((poi) => {
+        console.log(poi);
+        
+        const marker = L.marker([
+            poi.latitude,
+            poi.longitude
+        ]);
+
+        const popup = document.createElement('div');
+
+        popup.textContent = `${poi.name} - ${poi.elevationMeters} m`;
+
+        marker.bindPopup(popup);
+        marker.addTo(map);
+    });
+}
