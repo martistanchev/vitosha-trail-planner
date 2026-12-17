@@ -40,6 +40,13 @@ const translations = {
         fastest: 'Minimum time',
         easiest: 'Minimum effort',
         find: 'Find route',
+        planning: 'Finding a route…',
+        routeReady: 'Route received.',
+        invalidRequest: 'Check the route settings and try again.',
+        timeExceeded: 'Increase the time limit to at least {value} min.',
+        difficultyExceeded: 'Increase the difficulty limit to at least {value}/10.',
+        noRoute: 'No route matches your settings.',
+        routeFailed: 'Could not load the route. Please try again.',
         route: 'Aleko Hut – Cherni Vrah',
         distance: 'Distance',
         duration: 'Time',
@@ -92,6 +99,13 @@ const translations = {
         fastest: 'Минимално време',
         easiest: 'Минимално усилие',
         find: 'Намери маршрут',
+        planning: 'Търсене на маршрут…',
+        routeReady: 'Маршрутът е получен.',
+        invalidRequest: 'Провери настройките на маршрута и опитай отново.',
+        timeExceeded: 'Увеличи времето на поне {value} мин.',
+        difficultyExceeded: 'Увеличи максималната трудност на поне {value}/10.',
+        noRoute: 'Няма маршрут, който отговаря на тези условия.',
+        routeFailed: 'Маршрутът не се зареди. Опитай отново.',
         route: 'Хижа Алеко – Черни връх',
         distance: 'Разстояние',
         duration: 'Време',
@@ -119,6 +133,13 @@ function getBrowserLanguage() {
     return 'en';
 }
 
+function translateText(element) {
+    const copy = translations[document.documentElement.lang];
+    const text = copy[element.dataset.text];
+
+    element.textContent = text.replace('{value}', element.dataset.value ?? '');
+}
+
 function initLanguage() {
     const select = document.getElementById('language');
 
@@ -129,9 +150,7 @@ function initLanguage() {
         document.documentElement.lang = language;
         document.title = 'Vitosha Explorer – ' + copy.newRoute;
 
-        document.querySelectorAll('[data-text]').forEach((element) => {
-            element.textContent = copy[element.dataset.text];
-        });
+        document.querySelectorAll('[data-text]').forEach(translateText);
 
         document.querySelectorAll('[data-label]').forEach((element) => {
             element.setAttribute('aria-label', copy[element.dataset.label]);
