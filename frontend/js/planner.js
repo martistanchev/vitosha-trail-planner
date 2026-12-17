@@ -13,12 +13,14 @@ const pointFields = {
 
 Object.assign(translations.en, {
     removeStop: 'Remove waypoint',
+    roundTrip: 'Add at least one waypoint for a round trip.',
     stopLimit: 'You can add up to five waypoints.',
     pointUsed: 'This point is already part of your route.'
 });
 
 Object.assign(translations.bg, {
     removeStop: 'Премахни междинната точка',
+    roundTrip: 'За кръгов маршрут добави поне една междинна точка.',
     stopLimit: 'Можеш да добавиш до пет междинни точки.',
     pointUsed: 'Тази точка вече е част от маршрута.'
 });
@@ -209,4 +211,17 @@ function selectPoint(role, nodeId) {
     field.dispatchEvent(new Event('input', {
         bubbles: true
     }));
+}
+
+function getRouteRequest() {
+    const fields = plannerForm.elements;
+
+    return {
+        startNodeId: Number(pointFields.start.value),
+        endNodeId: Number(pointFields.end.value),
+        mandatoryNodeIds: getWaypointIds(),
+        maxTimeMinutes: fields.maxTimeMinutes.valueAsNumber,
+        maxDifficultyIndex: fields.maxDifficultyIndex.valueAsNumber,
+        mode: Number(fields.mode.value)
+    };
 }
