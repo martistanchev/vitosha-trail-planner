@@ -61,6 +61,7 @@ function initPreview() {
   function showPlanner() {
     controller?.abort();
 
+    clearProfilePosition();
     routeLine.remove();
 
     results.hidden = true;
@@ -132,6 +133,13 @@ function initPreview() {
   });
 
   form.addEventListener("input", showPlanner);
+
+  profilePanel.addEventListener("toggle", () => {
+    if (results.hidden || !map.hasLayer(routeLine)) return;
+
+    if (!profilePanel.open) clearProfilePosition();
+    fitRoute(map, mobile.matches);
+  });
 
   edit.addEventListener("click", () => {
     showPlanner();

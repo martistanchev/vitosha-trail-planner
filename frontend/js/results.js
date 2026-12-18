@@ -64,6 +64,28 @@ function renderResults(result) {
     return points;
 }
 
+function syncProfileMarker({ tooltip }) {
+    const point = tooltip.dataPoints?.[0];
+
+    if (!tooltip.opacity || !point || results.hidden) {
+        profileMarker?.remove();
+        return;
+    }
+
+    // chart and route use the same node order
+    showProfileMarker(point.dataIndex);
+}
+
+function clearProfilePosition() {
+    profileMarker?.remove();
+
+    if (!elevationChart?.getActiveElements().length) return;
+
+    elevationChart.setActiveElements([]);
+    elevationChart.tooltip.setActiveElements([], { x: 0, y: 0 });
+    elevationChart.draw();
+}
+
 function renderElevation(points) {
     const lang = document.documentElement.lang;
     const copy = translations[lang];
@@ -108,6 +130,7 @@ function renderElevation(points) {
             },
             tooltip: {
                 displayColors: false,
+                external: syncProfileMarker,
                 callbacks: {
                     title: ([item]) => formatDistance(item.parsed.x),
                     label: (item) => formatHeight(item.parsed.y)
@@ -157,6 +180,15 @@ function refreshElevation() {
 }
 
 profilePanel.addEventListener('toggle', refreshElevation);
+
+// tap outside the chart to clear the selection
+document.addEventListener('pointerdown', (event) => {
+    if (event.target !== canvas && !results.hidden) {
+        clearProfilePosition();
+    }
+});
+
+canvas.addEventListener('pointercancel', clearProfilePosition);
 
 canvas.addEventListener('click', (event) => {
     if (profilePanel.open) {

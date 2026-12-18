@@ -3,6 +3,31 @@ const routeLine = L.polyline([], {
     interactive: false
 });
 
+let profileMarker;
+
+function showProfileMarker(index) {
+    const position = routeLine.getLatLngs()[index];
+
+    if (!position || !map.hasLayer(routeLine)) {
+        profileMarker?.remove();
+        return;
+    }
+
+    if (!profileMarker) {
+        profileMarker = L.marker(position, {
+            icon: L.divIcon({
+                className: 'profile-marker',
+                iconSize: [16, 16]
+            }),
+            interactive: false,
+            keyboard: false,
+            zIndexOffset: 1000
+        });
+    }
+
+    profileMarker.setLatLng(position).addTo(map);
+}
+
 function initMap() {
     const map = L.map('map').setView([42.57, 23.27], 12);
 
@@ -78,6 +103,10 @@ function renderRoute(map, pathNodes, isMobile) {
     routeLine.setLatLngs(points).addTo(map);
 
     map.closePopup();
+    fitRoute(map, isMobile);
+}
+
+function fitRoute(map, isMobile) {
     map.invalidateSize({ pan: false });
 
     const options = {

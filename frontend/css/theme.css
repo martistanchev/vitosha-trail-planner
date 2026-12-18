@@ -235,6 +235,14 @@ html[data-theme="dark"] {
 }
 
 /* route */
+.profile-marker {
+    pointer-events: none;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background-color: #275b42;
+    box-shadow: 0 0 0 2px #143522, 0 2px 6px #14352266;
+}
+
 #map .leaflet-overlay-pane {
     stroke: #275b42;
     stroke-width: 5px;
