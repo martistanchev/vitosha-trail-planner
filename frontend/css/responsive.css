@@ -8,7 +8,7 @@
         margin: 36px;
     }
 
-    .stats {
+    .summary {
         top: 36px;
         right: 36px;
     }
@@ -56,15 +56,12 @@
         gap: 12px;
     }
 
-    .point::before {
-        bottom: 15px;
-    }
-
     .waypoints {
         margin: 0 0 8px;
     }
 
     select,
+    .point input,
     .number-field {
         height: 42px;
     }
@@ -82,10 +79,9 @@
     }
 
     /* results */
-    .stats {
+    .summary {
         width: 52%;
-        height: 116px;
-        row-gap: 8px;
+        padding: 12px 14px;
         top: 16px;
         right: 16px;
     }
@@ -94,9 +90,13 @@
         font-size: 20px;
     }
 
-    #diagnostics {
-        top: 148px;
-        right: 16px;
+    .stats {
+        row-gap: 8px;
+        margin-top: 10px;
+    }
+
+    .point::before {
+        bottom: 16px;
     }
 
     .profile summary {
@@ -150,15 +150,14 @@
 
     .header,
     .planner,
-    .stats,
-    .profile,
-    #diagnostics {
+    .summary,
+    .profile {
         width: 100%;
         max-width: none;
     }
 
     .panel.header,
-    .panel.stats,
+    .panel.summary,
     .panel.route-legend,
     .panel.profile {
         box-shadow: none;
@@ -206,7 +205,6 @@
     }
 
     /* planner */
-    #results,
     .show-result .planner {
         display: none;
     }
@@ -234,10 +232,11 @@
     }
 
     .point::before {
-        bottom: 16px;
+        bottom: 17px;
     }
 
     select,
+    .point input,
     .number-field {
         height: 44px;
     }
@@ -258,20 +257,34 @@
     }
 
     /* results */
-    .show-result #results,
-    .mobile-title {
+    #results {
         display: block;
     }
 
-    .stats,
-    #diagnostics {
+    body:not(.show-result) #results {
+        padding-top: 0;
+        border-radius: 0;
+    }
+
+    body:not(.show-result) #results::before {
+        display: none;
+    }
+
+    .summary {
         position: static;
+        max-height: none;
+        padding: 0;
+        margin-bottom: 12px;
     }
 
     .stats {
-        height: auto;
-        margin: 16px 0;
+        margin-top: 14px;
         row-gap: 12px;
+    }
+
+    #weather {
+        justify-content: center;
+        font-size: 12px;
     }
 
     .stats dd {
@@ -321,12 +334,6 @@
         width: 100%;
         margin-top: 4px;
     }
-
-    #diagnostics {
-        margin-top: 0;
-        text-align: center;
-        border-radius: 0;
-    }
 }
 
 /* small mobile */
@@ -367,12 +374,13 @@
     }
 
     select,
+    .point input,
     .number-field {
         height: 40px;
     }
 
     .point::before {
-        bottom: 14px;
+        bottom: 15px;
     }
 
     .primary {

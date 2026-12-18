@@ -1,4 +1,6 @@
 const results = document.getElementById('results');
+const routeTotals = document.getElementById('route-totals');
+const routeDetails = document.getElementById('route-details');
 const profilePanel = document.getElementById('profile');
 const canvas = document.getElementById('elevation-chart');
 
@@ -46,34 +48,50 @@ function setResultValue(key, value) {
 function renderResults(result) {
     const { pathNodes, totalTimeMinutes, maxEdgeDifficulty, totalEffortWeight } = result;
 
-    const options = Array.from(pointFields.start.options);
+    const start = selection.start;
+    const end = roundTrip.checked ? start : selection.end;
+    const order = document.getElementById('visit-order');
+    const stops = new Map(selection.stops.map((poi) => [poi.nearestNodeId, poi.name]));
+    const names = [];
 
-    function getName(node) {
-        const option = options.find(
-            (item) => item.value === String(node.id)
-        );
+    // the server can change the order
+    pathNodes.forEach((node) => {
+        if (stops.has(node.id)) {
+            names.push(stops.get(node.id));
+            stops.delete(node.id);
+        }
+    });
 
-        return option?.text ?? '#' + node.id;
-    }
-
-    const start = getName(pathNodes[0]);
-    const end = getName(pathNodes.at(-1));
-
-    document.getElementById('route-title').textContent = `${start} – ${end}`;
+    document.getElementById('route-title').textContent = start.name + ' – ' + end.name;
+    order.hidden = !names.length;
+    if (names.length) setText(order, 'via', names.join(' → '));
 
     const { points, ascent, descent } = getElevationProfile(pathNodes);
+    const distance = Number.isFinite(result.distanceMeters) ? result.distanceMeters / 1000 : points.at(-1).x;
+    const gain = Number.isFinite(result.elevationGainMeters) ? result.elevationGainMeters : ascent;
+    const sketch = useMocks && result.sketch;
 
-    setResultValue('distanceValue', points.at(-1).x);
-    setResultValue('timeValue', Math.ceil(totalTimeMinutes));
-    setResultValue('difficultyValue', maxEdgeDifficulty);
-    setResultValue('ascentValue', Math.round(ascent));
+    setResultValue('distanceValue', distance);
+    setResultValue('ascentValue', Math.round(gain));
     setResultValue('descentValue', Math.round(descent));
-    setResultValue('effortValue', totalEffortWeight ?? '—');
+
+    for (const key of ['timeValue', 'difficultyValue', 'effortValue']) {
+        const cell = results.querySelector('[data-text="' + key + '"]').closest('dd');
+        cell.parentElement.hidden = sketch;
+    }
+
+    if (!sketch) {
+        setResultValue('timeValue', Math.ceil(totalTimeMinutes));
+        setResultValue('difficultyValue', maxEdgeDifficulty);
+        setResultValue('effortValue', totalEffortWeight);
+    }
 
     setResultValue('startHeight', points[0].y);
     setResultValue('endHeight', points.at(-1).y);
 
     results.hidden = false;
+    routeTotals.hidden = false;
+    routeDetails.hidden = false;
 
     return points;
 }
@@ -147,7 +165,13 @@ function renderElevation(points) {
                 external: syncProfileMarker,
                 callbacks: {
                     title: ([item]) => formatDistance(item.parsed.x),
-                    label: (item) => formatHeight(item.parsed.y)
+                    label: (item) => formatHeight(item.parsed.y),
+                    afterLabel: (item) => {
+                        const score = segmentScores[item.dataIndex - 1];
+                        if (score == null) return '';
+
+                        return copy.segmentDifficulty + ' ' + km.format(score) + '/10';
+                    }
                 }
             }
         },
@@ -188,7 +212,7 @@ function renderElevation(points) {
 }
 
 function refreshElevation() {
-    if (!elevationChart || results.hidden) return;
+    if (!elevationChart || routeDetails.hidden) return;
 
     renderElevation(elevationChart.data.datasets[0].data);
 }

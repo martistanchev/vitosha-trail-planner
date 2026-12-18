@@ -21,9 +21,12 @@
 
     <script defer src="./js/locale.js"></script>
     <script defer src="./js/theme.js"></script>
+    <script defer src="./config.js"></script>
     <script defer src="./js/api.js"></script>
     <script defer src="./js/map.js"></script>
+    <script defer src="./js/search.js"></script>
     <script defer src="./js/planner.js"></script>
+    <script defer src="./js/weather.js"></script>
     <script defer src="./js/results.js"></script>
     <script defer src="./js/main.js"></script>
 </head>
@@ -66,6 +69,11 @@
                 </select>
             </label>
 
+            <label class="check">
+                <input type="checkbox" id="remember">
+                <span data-text="remember">Remember limits and mode</span>
+            </label>
+
             <div id="auto-settings">
                 <p class="hint" id="daylight" role="status"></p>
 
@@ -83,7 +91,7 @@
         </section>
 
         <!-- planner -->
-        <form class="panel planner" id="planner">
+        <form class="panel planner" id="planner" novalidate>
             <div class="section-head">
                 <h2 data-text="newRoute">New route</h2>
 
@@ -92,17 +100,38 @@
                 </button>
             </div>
 
-            <div class="points">
-                <label class="point">
-                    <span data-text="start">Starting point</span>
-                    <select id="start-point" name="startNodeId" required></select>
-                </label>
-
-                <label class="point destination">
-                    <span data-text="end">Destination</span>
-                    <select id="end-point" name="endNodeId" required></select>
-                </label>
+            <div class="load-points" id="load-points">
+                <p class="hint" id="poi-status" role="status" data-text="loading">Loading places…</p>
+                <button class="text-button" type="button" id="retry-pois" data-text="retry" hidden>Retry</button>
             </div>
+
+            <div class="points">
+                <div class="point">
+                    <label for="start-point" data-text="start">Starting point</label>
+                    <input type="text" id="start-point" role="combobox" autocomplete="off" spellcheck="false"
+                        aria-autocomplete="list" aria-expanded="false" aria-controls="start-list" disabled>
+                    <ul id="start-list" class="suggestions" role="listbox" hidden></ul>
+                </div>
+
+                <div class="point destination">
+                    <label for="end-point" data-text="end">Destination</label>
+                    <input type="text" id="end-point" role="combobox" autocomplete="off" spellcheck="false"
+                        aria-autocomplete="list" aria-expanded="false" aria-controls="end-list" disabled>
+                    <ul id="end-list" class="suggestions" role="listbox" hidden></ul>
+                </div>
+            </div>
+
+            <div class="point-actions">
+                <button class="text-button" type="button" id="nearest" data-text="nearest" disabled>Nearest start</button>
+                <button class="text-button" type="button" id="swap" data-text="swap" disabled>Swap</button>
+            </div>
+
+            <label class="check">
+                <input type="checkbox" id="round-trip" disabled>
+                <span data-text="roundTrip">Round trip</span>
+            </label>
+
+            <ol id="stops"></ol>
 
             <details class="waypoints" id="waypoints">
                 <summary class="text-button">
@@ -110,13 +139,15 @@
                     <span data-text="waypoint">Add waypoint</span>
                 </summary>
 
-                <label>
-                    <span data-text="stop">Waypoint</span>
-                    <select name="mandatoryNodeIds">
-                        <option value="" data-text="selectPoint">Choose a point</option>
-                    </select>
-                </label>
+                <div class="point stop-point">
+                    <label for="stop-point" data-text="stop">Waypoint</label>
+                    <input type="text" id="stop-point" role="combobox" autocomplete="off" spellcheck="false"
+                        aria-autocomplete="list" aria-expanded="false" aria-controls="stop-list" disabled>
+                    <ul id="stop-list" class="suggestions" role="listbox" hidden></ul>
+                </div>
             </details>
+
+            <p class="hint" id="point-hint" role="status" hidden></p>
 
             <div class="limits">
                 <label>
@@ -152,97 +183,119 @@
                 </label>
             </fieldset>
 
-            <button class="primary" id="plan-route" type="submit">
+            <button class="primary" id="plan-route" type="submit" disabled>
                 <span class="icon route-icon" aria-hidden="true"></span>
                 <span data-text="find">Find route</span>
             </button>
+
+            <label id="examples" hidden>
+                <span data-text="example">Demo data</span>
+                <select id="example">
+                    <option value="" data-text="custom">Choose an example</option>
+                    <option value="fast" data-text="caseFast">1. Fastest route</option>
+                    <option value="effort" data-text="caseEffort">2. Minimum effort</option>
+                    <option value="time" data-text="caseTime">3. Time limit</option>
+                    <option value="storm" data-text="caseStorm">4. Storm</option>
+                    <option value="fallback" data-text="caseFallback">5. Backup weather</option>
+                    <option value="loop" data-text="caseLoop">6. Round trip</option>
+                </select>
+            </label>
         </form>
 
         <!-- results -->
-        <section id="results" aria-labelledby="route-title" hidden>
-            <h2 class="mobile-title" id="route-title" data-text="route"></h2>
+        <section id="results" data-label="results" aria-label="Route results" hidden>
+            <div class="panel summary" id="summary">
+                <div id="route-totals" hidden>
+                    <h2 id="route-title"></h2>
+                    <p class="hint" id="visit-order" hidden></p>
 
-            <dl class="panel stats" id="statistics">
-                <div>
-                    <dt data-text="distance">Distance</dt>
-                    <dd>
-                        <span class="icon distance-icon" aria-hidden="true"></span>
-                        <span data-text="distanceValue"></span>
-                    </dd>
+                    <dl class="stats" id="statistics">
+                        <div>
+                            <dt data-text="distance">Distance</dt>
+                            <dd>
+                                <span class="icon distance-icon" aria-hidden="true"></span>
+                                <span data-text="distanceValue"></span>
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt data-text="duration">Time</dt>
+                            <dd>
+                                <span class="icon time-icon" aria-hidden="true"></span>
+                                <span data-text="timeValue"></span>
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt data-text="difficulty">Max difficulty</dt>
+                            <dd>
+                                <span class="icon difficulty-icon" aria-hidden="true"></span>
+                                <span data-text="difficultyValue"></span>
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt data-text="ascent">Ascent</dt>
+                            <dd data-text="ascentValue"></dd>
+                        </div>
+
+                        <div>
+                            <dt data-text="descent">Descent</dt>
+                            <dd data-text="descentValue"></dd>
+                        </div>
+
+                        <div>
+                            <dt data-text="effort">Effort</dt>
+                            <dd>
+                                <output id="total-effort" data-text="effortValue"></output>
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
 
-                <div>
-                    <dt data-text="duration">Time</dt>
-                    <dd>
-                        <span class="icon time-icon" aria-hidden="true"></span>
-                        <span data-text="timeValue"></span>
-                    </dd>
+                <div id="weather" hidden>
+                    <span data-text="temperature"></span>
+                    <span data-text="wind"></span>
+                    <span data-text="rain"></span>
                 </div>
 
-                <div>
-                    <dt data-text="difficulty">Max difficulty</dt>
-                    <dd>
-                        <span class="icon difficulty-icon" aria-hidden="true"></span>
-                        <span data-text="difficultyValue"></span>
-                    </dd>
-                </div>
-
-                <div>
-                    <dt data-text="ascent">Ascent</dt>
-                    <dd data-text="ascentValue"></dd>
-                </div>
-
-                <div>
-                    <dt data-text="descent">Descent</dt>
-                    <dd data-text="descentValue"></dd>
-                </div>
-
-                <div>
-                    <dt data-text="effort">Effort</dt>
-                    <dd>
-                        <output id="total-effort" data-text="effortValue"></output>
-                    </dd>
-                </div>
-            </dl>
-
-            <!-- elevation -->
-            <div class="panel route-legend" id="route-legend" hidden>
-                <strong data-text="segmentDifficulty">Difficulty</strong>
-                <span><i class="easy" aria-hidden="true"></i>&lt; 3</span>
-                <span><i class="moderate" aria-hidden="true"></i>3–5</span>
-                <span><i class="hard" aria-hidden="true"></i>&gt; 5</span>
+                <p id="diagnostics" role="status" hidden></p>
+                <div id="warnings" role="alert" hidden></div>
+                <button type="button" class="text-button" id="retry-route" data-text="retry" hidden>Retry</button>
             </div>
 
-            <details class="panel profile" id="profile">
-                <summary>
-                    <strong data-text="profile">Elevation profile</strong>
-
-                    <span class="elevation">
-                        <canvas id="elevation-chart" role="img" data-label="profile"
-                            aria-label="Elevation profile"></canvas>
-                    </span>
-
-                    <span class="icon chevron-icon" aria-hidden="true"></span>
-                </summary>
-
-                <div class="altitudes">
-                    <span data-text="startHeight"></span>
-                    <span data-text="endHeight"></span>
+            <div id="route-details" hidden>
+                <!-- difficulty -->
+                <div class="panel route-legend" id="route-legend" hidden>
+                    <strong data-text="segmentDifficulty">Difficulty</strong>
+                    <span><i class="easy" aria-hidden="true"></i>&lt; 3</span>
+                    <span><i class="moderate" aria-hidden="true"></i>3–5</span>
+                    <span><i class="hard" aria-hidden="true"></i>&gt; 5</span>
                 </div>
-            </details>
 
-            <!-- api results -->
-            <div id="weather" hidden></div>
-            <div id="warnings" role="status" hidden></div>
+                <details class="panel profile" id="profile">
+                    <summary>
+                        <strong data-text="profile">Elevation profile</strong>
 
-            <button class="text-button edit" id="edit" type="button" data-text="edit">
-                Edit route
-            </button>
+                        <span class="elevation">
+                            <canvas id="elevation-chart" role="img" data-label="profile"
+                                aria-label="Elevation profile"></canvas>
+                        </span>
+
+                        <span class="icon chevron-icon" aria-hidden="true"></span>
+                    </summary>
+
+                    <div class="altitudes">
+                        <span data-text="startHeight"></span>
+                        <span data-text="endHeight"></span>
+                    </div>
+                </details>
+
+                <button class="text-button edit" id="edit" type="button" data-text="edit">
+                    Edit route
+                </button>
+            </div>
         </section>
-
-        <p id="diagnostics" role="status" data-text="demo" hidden>
-            This preview always shows the sample route.
-        </p>
     </main>
 </body>
 

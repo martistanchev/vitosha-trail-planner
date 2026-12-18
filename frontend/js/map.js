@@ -1,8 +1,9 @@
-const routeLines = L.featureGroup();
-const routeRenderer = L.canvas();
+const routeLines = window.L?.featureGroup();
+const routeRenderer = window.L?.canvas();
 const routeLegend = document.getElementById('route-legend');
 
 let routePoints = [];
+let segmentScores = [];
 let profileMarker;
 
 function showProfileMarker(index) {
@@ -39,6 +40,14 @@ function initMap() {
     return map;
 }
 
+function describePoi(poi) {
+    const copy = translations[document.documentElement.lang];
+    const category = copy.categories[poi.category] || poi.category;
+    const height = copy.startHeight.replace('{value}', Math.round(poi.elevationMeters));
+
+    return category ? category + ' · ' + height : height;
+}
+
 function renderPois(map, pois) {
     const icon = L.divIcon({
         className: 'poi-marker',
@@ -49,36 +58,38 @@ function renderPois(map, pois) {
     return pois.map((poi) => {
         const marker = L.marker([poi.latitude, poi.longitude], {
             icon,
-            title: poi.name
+            title: poi.name + ' · ' + describePoi(poi)
         }).addTo(map);
 
         marker.bindPopup(() => createPoiPopup(poi, marker));
 
-        return {
-            marker,
-            nodeId: String(poi.nearestNodeId)
-        };
+        return { marker, poi };
     });
 }
 
 function createPoiPopup(poi, marker) {
     const popup = document.createElement('div');
     const copy = translations[document.documentElement.lang];
+    const name = document.createElement('strong');
+    const description = document.createElement('p');
 
-    popup.textContent = `${poi.name} – ${poi.elevationMeters} m`;
+    name.textContent = poi.name;
+    description.textContent = describePoi(poi);
+    popup.append(name, description);
 
     ['start', 'end', 'stop'].forEach((role) => {
+        if (role === 'end' && roundTrip.checked) return;
+
         const button = document.createElement('button');
 
         button.type = 'button';
         button.className = 'text-button';
-        button.dataset.text = role;
         button.textContent = copy[role];
-        button.disabled = !canSelectPoint(role, poi.nearestNodeId);
+        button.disabled = !canSelectPoint(role, poi);
 
         button.addEventListener('click', () => {
-            selectPoint(role, poi.nearestNodeId);
             marker.closePopup();
+            selectPoint(role, poi);
         });
 
         popup.appendChild(button);
@@ -91,7 +102,32 @@ function clearRoute() {
     routeLines.remove();
     routeLines.clearLayers();
     routePoints = [];
+    segmentScores = [];
     routeLegend.hidden = true;
+}
+
+function showSegmentScore(line, indices) {
+    line.bindTooltip('', { sticky: true });
+
+    line.on('mouseover mousemove click', (event) => {
+        let closest = Infinity;
+        let score;
+
+        for (const index of indices) {
+            const start = map.latLngToLayerPoint(routePoints[index]);
+            const end = map.latLngToLayerPoint(routePoints[index + 1]);
+            const distance = L.LineUtil.pointToSegmentDistance(event.layerPoint, start, end);
+
+            if (distance < closest) {
+                closest = distance;
+                score = segmentScores[index];
+            }
+        }
+
+        const lang = document.documentElement.lang;
+        const value = score.toLocaleString(lang, { maximumFractionDigits: 2 });
+        line.setTooltipContent(translations[lang].segmentDifficulty + ' ' + value + '/10');
+    });
 }
 
 function renderRoute(map, result, isMobile) {
@@ -104,13 +140,16 @@ function renderRoute(map, result, isMobile) {
         node.longitude
     ]);
 
-    function drawLine(points, color) {
-        L.polyline(points, {
+    function drawLine(points, color, indices) {
+        const line = L.polyline(points, {
             renderer: routeRenderer,
-            interactive: false,
+            interactive: !!indices,
+            dashArray: useMocks && result.sketch ? '6 8' : null,
             weight: parseFloat(style.strokeWidth),
             color
         }).addTo(routeLines);
+
+        if (indices) showSegmentScore(line, indices);
     }
 
     const hasDifficulties = Array.isArray(edgeDifficulties)
@@ -118,28 +157,28 @@ function renderRoute(map, result, isMobile) {
         && edgeDifficulties.every((value) => Number.isFinite(value) && value >= 1 && value <= 10);
 
     routeLegend.hidden = !hasDifficulties;
+    segmentScores = hasDifficulties ? edgeDifficulties : [];
 
     if (hasDifficulties) {
         const segments = { easy: [], moderate: [], hard: [] };
 
         edgeDifficulties.forEach((value, index) => {
-            const segment = [routePoints[index], routePoints[index + 1]];
-
             if (value < 3) {
-                segments.easy.push(segment);
+                segments.easy.push(index);
             } else if (value <= 5) {
-                segments.moderate.push(segment);
+                segments.moderate.push(index);
             } else {
-                segments.hard.push(segment);
+                segments.hard.push(index);
             }
         });
 
         // one layer per colour, keep separate stretches apart
-        Object.entries(segments).forEach(([level, lines]) => {
-            if (!lines.length) return;
+        Object.entries(segments).forEach(([level, indices]) => {
+            if (!indices.length) return;
 
             const swatch = routeLegend.querySelector('.' + level);
-            drawLine(lines, getComputedStyle(swatch).backgroundColor);
+            const lines = indices.map((i) => [routePoints[i], routePoints[i + 1]]);
+            drawLine(lines, getComputedStyle(swatch).backgroundColor, indices);
         });
     } else {
         drawLine(routePoints, style.stroke);
@@ -162,10 +201,10 @@ function fitRoute(map, isMobile) {
     // leave space for desktop panels
     if (!isMobile) {
         const planner = document.getElementById('planner');
-        const message = document.getElementById('diagnostics');
+        const summary = document.getElementById('summary');
         const profile = document.getElementById('profile');
 
-        const top = message.getBoundingClientRect().bottom + 24;
+        const top = summary.getBoundingClientRect().bottom + 24;
         const bottom = profile.offsetHeight + routeLegend.offsetHeight + 56;
 
         // short screens with the chart open

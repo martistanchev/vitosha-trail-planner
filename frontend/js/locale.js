@@ -15,25 +15,17 @@ const translations = {
         mountain: 'Dark after sunset on Vitosha or when your system is dark.',
         clock: 'Dark from 19:00 to 07:00 local time or when your system is dark.',
         local: 'Dark after local sunset or when your system is dark.',
-        map: 'Illustrative map',
-        north: 'N',
-        preview: 'Sample route',
+        map: 'Map of Vitosha',
         segmentDifficulty: 'Difficulty',
-        aleko: 'Aleko Hut',
-        cherni: 'Cherni Vrah',
-        smallRezen: 'Malak Rezen',
-        bigRezen: 'Golyam Rezen',
         startHeight: '{value} m',
         endHeight: '{value} m',
-        smallHeight: '2,182 m',
-        bigHeight: '2,278 m',
         newRoute: 'New route',
         reset: 'Reset fields',
         start: 'Starting point',
         end: 'Destination',
         waypoint: 'Add waypoint',
         stop: 'Waypoint',
-        selectPoint: 'Choose a point',
+        selectPoint: 'Select a destination from the list.',
         timeLimit: 'Time limit',
         difficultyLimit: 'Max. difficulty',
         minutes: 'min',
@@ -42,13 +34,13 @@ const translations = {
         easiest: 'Minimum effort',
         find: 'Find route',
         planning: 'Finding a route…',
-        routeReady: 'Route received.',
         invalidRequest: 'Check the route settings and try again.',
-        timeExceeded: 'Increase the time limit to at least {value} min.',
-        difficultyExceeded: 'Increase the difficulty limit to at least {value}/10.',
+        timeMinimum: 'This route needs at least {value} min.',
+        difficultyMinimum: 'This route requires a difficulty limit of at least {value}/10.',
+        timeExceeded: 'Minimum time is {value} min. Set the limit to at least {extra} min.',
+        difficultyExceeded: 'Minimum difficulty is {value}/10. Set the limit to at least {extra}/10.',
         noRoute: 'No route matches your settings.',
         routeFailed: 'Could not load the route. Please try again.',
-        route: 'Aleko Hut – Cherni Vrah',
         distance: 'Distance',
         duration: 'Time',
         difficulty: 'Max difficulty',
@@ -63,7 +55,61 @@ const translations = {
         effortValue: '{value}',
         profile: 'Elevation profile',
         edit: 'Edit route',
-        demo: 'This preview always shows the sample route.'
+        demo: 'Sample data only. Do not use for navigation.',
+        remember: 'Remember limits and mode',
+        loading: 'Loading places…',
+        retry: 'Retry',
+        nearest: 'Nearest start',
+        swap: 'Swap',
+        roundTrip: 'Round trip',
+        needStop: 'Add a waypoint for a round trip.',
+        removeStop: 'Remove waypoint',
+        sameEndpoints: 'Choose different starting and ending points.',
+        stopLimit: 'You can add up to five waypoints.',
+        pointUsed: 'This place is already on the route.',
+        noMatches: 'No matching places',
+        noLocation: 'Location unavailable. Choose a starting point manually.',
+        nearestStop: 'The nearest place is already a waypoint.',
+        nearestSet: 'The nearest available place is set as your start.',
+        invalidTime: 'Enter a whole number from 15 to 1440 minutes.',
+        invalidDifficulty: 'Choose a difficulty from 1 to 10 in steps of 0.5.',
+        invalidData: 'The server returned incomplete or invalid data.',
+        emptyPois: 'At least two connected places are needed.',
+        serverError: 'A server error occurred. Please try again.',
+        unavailableApi: 'The trail network is not available yet. Try again shortly.',
+        timeout: 'The server took too long to respond.',
+        offline: 'Cannot reach the server. Check your connection.',
+        mapFailed: 'The map failed to load. Check your connection.',
+        chartFailed: 'The elevation chart is unavailable.',
+        noEffortRoute: 'No route fits both limits. Try increasing the time or difficulty.',
+        results: 'Route results',
+        via: 'Via {value}',
+        temperature: 'Air {value} °C',
+        wind: 'Wind {value} m/s',
+        rain: 'Precipitation {value} mm/h',
+        highWind: 'Strong wind.',
+        heavyRain: 'Heavy precipitation.',
+        ice: 'Possible icing.',
+        backup: 'Backup weather data is in use.',
+        cached: 'Weather service unavailable. Using the last saved forecast.',
+        seasonal: 'Weather service unavailable. Using seasonal estimates.',
+        noWeather: 'Weather data is unavailable.',
+        example: 'Demo routes',
+        custom: 'Choose an example',
+        caseFast: '1. Fastest route',
+        caseEffort: '2. Minimum effort',
+        caseTime: '3. Time limit',
+        caseStorm: '4. Storm',
+        caseFallback: '5. Backup weather',
+        caseLoop: '6. Round trip',
+        sketch: 'Demo only. Dashed lines connect your places directly and do not follow trails.',
+        categories: {
+            hut: 'Hut',
+            peak: 'Peak',
+            shelter: 'Shelter',
+            fountain: 'Fountain',
+            landmark: 'Landmark'
+        }
     },
     bg: {
         settings: 'Настройки',
@@ -81,25 +127,17 @@ const translations = {
         mountain: 'Тъмна тема след залез на Витоша или при тъмна системна тема.',
         clock: 'Тъмна тема от 19:00 до 07:00 местно време или при тъмна системна тема.',
         local: 'Тъмна тема след местния залез или при тъмна системна тема.',
-        map: 'Илюстративна карта',
-        north: 'С',
-        preview: 'Примерен маршрут',
+        map: 'Карта на Витоша',
         segmentDifficulty: 'Трудност',
-        aleko: 'Хижа Алеко',
-        cherni: 'Черни връх',
-        smallRezen: 'Малък Резен',
-        bigRezen: 'Голям Резен',
         startHeight: '{value} м',
         endHeight: '{value} м',
-        smallHeight: '2182 м',
-        bigHeight: '2278 м',
         newRoute: 'Нов маршрут',
         reset: 'Изчисти полетата',
         start: 'Начална точка',
         end: 'Крайна точка',
         waypoint: 'Добави междинна точка',
         stop: 'Междинна точка',
-        selectPoint: 'Избери точка',
+        selectPoint: 'Избери крайна точка от списъка.',
         timeLimit: 'Макс. време',
         difficultyLimit: 'Макс. трудност',
         minutes: 'мин.',
@@ -108,13 +146,13 @@ const translations = {
         easiest: 'Минимално усилие',
         find: 'Намери маршрут',
         planning: 'Търсене на маршрут…',
-        routeReady: 'Маршрутът е получен.',
         invalidRequest: 'Провери настройките на маршрута и опитай отново.',
-        timeExceeded: 'Увеличи времето на поне {value} мин.',
-        difficultyExceeded: 'Увеличи максималната трудност на поне {value}/10.',
+        timeMinimum: 'За маршрута са нужни поне {value} мин.',
+        difficultyMinimum: 'Необходимият праг на трудност е поне {value}/10.',
+        timeExceeded: 'Минималното време е {value} мин. Задай поне {extra} мин.',
+        difficultyExceeded: 'Минималната трудност е {value}/10. Задай праг поне {extra}/10.',
         noRoute: 'Няма маршрут, който отговаря на тези условия.',
         routeFailed: 'Маршрутът не се зареди. Опитай отново.',
-        route: 'Хижа Алеко – Черни връх',
         distance: 'Разстояние',
         duration: 'Време',
         difficulty: 'Макс. трудност',
@@ -129,7 +167,61 @@ const translations = {
         effortValue: '{value}',
         profile: 'Височинен профил',
         edit: 'Промени маршрута',
-        demo: 'В този изглед се показва само примерният маршрут.'
+        demo: 'Примерни данни. Не използвай за навигация.',
+        remember: 'Запомни ограниченията и режима',
+        loading: 'Зареждане на обектите…',
+        retry: 'Опитай отново',
+        nearest: 'Най-близко начало',
+        swap: 'Размени',
+        roundTrip: 'Кръгов маршрут',
+        needStop: 'Добави междинна точка за кръгов маршрут.',
+        removeStop: 'Премахни междинната точка',
+        sameEndpoints: 'Избери различни начална и крайна точка.',
+        stopLimit: 'Можеш да добавиш до пет междинни точки.',
+        pointUsed: 'Този обект вече е част от маршрута.',
+        noMatches: 'Няма намерени обекти',
+        noLocation: 'Местоположението е недостъпно. Избери начална точка ръчно.',
+        nearestStop: 'Най-близкият обект вече е междинна точка.',
+        nearestSet: 'За начало е избран най-близкият обект.',
+        invalidTime: 'Въведи цяло число от 15 до 1440 минути.',
+        invalidDifficulty: 'Избери трудност от 1 до 10 със стъпка 0,5.',
+        invalidData: 'Сървърът върна непълни или невалидни данни.',
+        emptyPois: 'Нужни са поне два обекта, свързани с пътеките.',
+        serverError: 'Възникна грешка в сървъра. Опитай отново.',
+        unavailableApi: 'Мрежата от пътеки още не е достъпна. Опитай отново след малко.',
+        timeout: 'Времето за отговор от сървъра изтече.',
+        offline: 'Няма връзка със сървъра. Провери интернет връзката.',
+        mapFailed: 'Картата не се зареди. Провери интернет връзката.',
+        chartFailed: 'Височинният профил е недостъпен.',
+        noEffortRoute: 'Няма маршрут в зададените граници. Увеличи времето или трудността.',
+        results: 'Резултати за маршрута',
+        via: 'През {value}',
+        temperature: 'Темп. {value} °C',
+        wind: 'Вятър {value} м/с',
+        rain: 'Валеж {value} мм/ч',
+        highWind: 'Силен вятър.',
+        heavyRain: 'Интензивен валеж.',
+        ice: 'Възможно заледяване.',
+        backup: 'Използвани са резервни метеоданни.',
+        cached: 'Метеоуслугата е недостъпна. Използвана е последната запазена прогноза.',
+        seasonal: 'Метеоуслугата е недостъпна. Използвани са ориентировъчни сезонни стойности.',
+        noWeather: 'Липсват данни за времето.',
+        example: 'Примерни маршрути',
+        custom: 'Избери пример',
+        caseFast: '1. Най-бърз маршрут',
+        caseEffort: '2. Минимално усилие',
+        caseTime: '3. Недостатъчно време',
+        caseStorm: '4. Буря',
+        caseFallback: '5. Резервни метеоданни',
+        caseLoop: '6. Кръгов маршрут',
+        sketch: 'Примерна схема. Пунктирът свързва точките директно и не следва пътеките.',
+        categories: {
+            hut: 'Хижа',
+            peak: 'Връх',
+            shelter: 'Заслон',
+            fountain: 'Чешма',
+            landmark: 'Забележителност'
+        }
     }
 };
 
@@ -147,19 +239,27 @@ function getBrowserLanguage() {
     return 'en';
 }
 
+function setText(element, key, value = '', extra = '') {
+    element.dataset.text = key;
+    element.dataset.value = value;
+    element.dataset.extra = extra;
+    translateText(element);
+}
+
 function translateText(element) {
     const language = document.documentElement.lang;
-    const text = translations[language][element.dataset.text];
+    const { text, value, extra } = element.dataset;
+    const copy = translations[language][text];
 
-    let value = element.dataset.value ?? '';
+    function format(number) {
+        if (!number || !Number.isFinite(Number(number))) return number || '';
 
-    if (value !== '' && Number.isFinite(Number(value))) {
-        value = Number(value).toLocaleString(language, {
-            maximumFractionDigits: 1
+        return Number(number).toLocaleString(language, {
+            maximumFractionDigits: text === 'difficultyExceeded' || text === 'timeExceeded' ? 3 : 1
         });
     }
 
-    element.textContent = text.replace('{value}', value);
+    element.textContent = copy.replace('{extra}', () => format(extra)).replace('{value}', () => format(value));
 }
 
 function initLanguage() {
@@ -176,6 +276,12 @@ function initLanguage() {
 
         document.querySelectorAll('[data-label]').forEach((element) => {
             element.setAttribute('aria-label', copy[element.dataset.label]);
+        });
+
+        markers.forEach(({ marker, poi }) => {
+            const icon = marker.getElement();
+            if (icon) icon.title = poi.name + ' · ' + describePoi(poi);
+            if (marker.isPopupOpen()) marker.getPopup().update();
         });
 
         refreshElevation();
