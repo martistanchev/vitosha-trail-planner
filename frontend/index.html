@@ -60,6 +60,16 @@
             </label>
 
             <label>
+                <span data-text="mapStyle">Map style</span>
+                <select id="map-style">
+                    <option value="satellite" data-text="satellite">Satellite</option>
+                    <option value="standard" data-text="standardMap">Standard</option>
+                </select>
+            </label>
+
+            <p class="hint" id="map-fallback" role="status" data-text="mapFallback" hidden></p>
+
+            <label>
                 <span data-text="appearance">Theme</span>
                 <select id="theme">
                     <option value="auto" data-text="auto">Automatic</option>

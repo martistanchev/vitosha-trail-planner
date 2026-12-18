@@ -31,11 +31,62 @@ function showProfileMarker(index) {
 
 function initMap() {
     const map = L.map('map').setView([42.57, 23.27], 12);
+    const style = document.getElementById('map-style');
+    const hint = document.getElementById('map-fallback');
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const standard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    });
+
+    const satellite = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_satellite/{z}/{x}/{y}.jpg', {
+        maxZoom: 19,
+        attribution: '© CNES, Distribution Airbus DS, © Airbus DS, © PlanetObserver (Contains Copernicus Data) | '
+            + '© <a href="https://stadiamaps.com/attribution/">Stadia Maps</a> '
+            + '© <a href="https://openmaptiles.org/">OpenMapTiles</a> '
+            + '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    });
+
+    let hasImage = false;
+
+    function changeMap() {
+        const useSatellite = style.value === 'satellite';
+
+        hint.hidden = true;
+        document.body.classList.toggle('satellite', useSatellite);
+
+        if (useSatellite) {
+            hasImage = false;
+            standard.remove();
+            satellite.addTo(map);
+        } else {
+            satellite.remove();
+            standard.addTo(map);
+        }
+    }
+
+    // a single missing tile shouldn't switch the whole map
+    satellite.on('tileload', () => {
+        hasImage = true;
+    });
+
+    satellite.on('load', () => {
+        if (hasImage || !map.hasLayer(satellite)) return;
+
+        style.value = 'standard';
+        changeMap();
+        hint.hidden = false;
+    });
+
+    const saved = getPreference('mapStyle', ['standard', 'satellite']);
+    style.value = saved === 'auto' ? 'satellite' : saved;
+
+    style.addEventListener('change', () => {
+        savePreference('mapStyle', style.value);
+        changeMap();
+    });
+
+    changeMap();
 
     return map;
 }

@@ -125,6 +125,12 @@
     }
 }
 
+@media (min-width: 761px) {
+    body.satellite {
+        padding-bottom: 36px;
+    }
+}
+
 /* mobile */
 @media (max-width: 760px) {
     main {

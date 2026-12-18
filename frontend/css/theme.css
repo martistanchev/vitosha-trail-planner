@@ -292,6 +292,17 @@ html[data-theme="dark"] {
 }
 
 /* route */
+.satellite #map .leaflet-control-attribution {
+    background-color: #fffffff0;
+    color: #20372d;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.satellite #map .leaflet-overlay-pane canvas {
+    filter: drop-shadow(0 0 2px #fff);
+}
+
 .route-legend .easy {
     background-color: #168052;
 }
