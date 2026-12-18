@@ -118,6 +118,7 @@ ipch/
 *.sdf
 *.cachefile
 *.VC.db
+/data/weather-cache.db*
 *.VC.VC.opendb
 
 # Visual Studio profiler
