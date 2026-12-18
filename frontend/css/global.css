@@ -54,6 +54,11 @@ summary {
 }
 
 button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.planner[aria-busy="true"] .primary {
     cursor: wait;
 }
 
@@ -90,6 +95,7 @@ legend,
 }
 
 select,
+.point input,
 .number-field {
     width: 100%;
     min-width: 0;
@@ -116,7 +122,9 @@ input[type="number"] {
     font-variant-numeric: tabular-nums;
 }
 
-input[type="radio"] {
+input[type="radio"],
+input[type="checkbox"] {
+    margin: 0;
     width: 17px;
     height: 17px;
 }
@@ -234,6 +242,14 @@ input[type="radio"] {
     padding: 8px 16px;
     font-weight: 700;
     border-radius: 7px;
+}
+
+.check {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    cursor: pointer;
 }
 
 .leaflet-container a {

@@ -11,7 +11,8 @@ body {
 }
 
 main,
-#results {
+#results,
+#route-details {
     display: contents;
 }
 
@@ -100,7 +101,7 @@ main,
 #map .leaflet-top.leaflet-left {
     left: auto;
     right: 12px;
-    top: 40%;
+    top: 51%;
 }
 
 /* planner */
@@ -113,32 +114,65 @@ main,
 }
 
 .planner .section-head {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
 
 .points {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
 }
 
 .point {
     position: relative;
 }
 
-.point select {
-    padding-left: 38px;
+.point label {
+    margin-bottom: 4px;
+}
+
+.point input {
+    padding-left: 34px;
+    text-overflow: ellipsis;
 }
 
 .point::before {
     content: "";
     position: absolute;
-    width: 12px;
-    height: 12px;
-    left: 16px;
-    bottom: 17px;
+    width: 10px;
+    height: 10px;
+    left: 14px;
+    bottom: 18px;
     border-radius: 50%;
     pointer-events: none;
+}
+
+.point-actions,
+#stops li,
+.load-points {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.point-actions .text-button,
+.load-points .text-button {
+    font-size: 13px;
+}
+
+#stops {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+#stops span {
+    overflow-wrap: anywhere;
+}
+
+#stops button {
+    flex: none;
 }
 
 .waypoints {
@@ -147,6 +181,47 @@ main,
 
 .waypoints[open] .icon {
     transform: rotate(45deg);
+}
+
+#point-hint,
+.load-points {
+    margin-bottom: 12px;
+}
+
+#examples {
+    margin-top: 16px;
+}
+
+/* search */
+.suggestions {
+    position: absolute;
+    z-index: 3;
+    top: 100%;
+    width: 100%;
+    max-height: 184px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 4px 0 0;
+    padding: 4px;
+    list-style: none;
+    border-radius: 7px;
+}
+
+.suggestions li {
+    padding: 8px 10px;
+    font-size: 14px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.suggestions [role="option"] {
+    cursor: pointer;
+}
+
+.suggestions small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
 }
 
 .limits {
@@ -160,7 +235,7 @@ main,
 }
 
 .planner fieldset {
-    margin: 20px 0;
+    margin: 14px 0;
 }
 
 .planner legend {
@@ -178,27 +253,46 @@ main,
 }
 
 /* results */
-.mobile-title,
 .edit {
     display: none;
 }
 
-.stats {
+.summary {
     position: absolute;
-    display: flex;
-    align-items: center;
     width: 55%;
-    height: 88px;
+    max-height: 45vh;
     top: 2.2vw;
     right: 2.2vw;
+    padding: 16px 20px;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+}
+
+#route-title {
+    font-size: 18px;
+}
+
+#visit-order {
+    margin-top: 4px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    row-gap: 12px;
+    margin: 16px 0 0;
 }
 
 .stats > div {
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
-    flex: 1;
+    width: 33.3333%;
     gap: 4px;
+    text-align: center;
 }
 
 .stats dt {
@@ -215,14 +309,72 @@ main,
     letter-spacing: -0.035em;
 }
 
-#diagnostics {
-    position: absolute;
-    top: 140px;
-    right: 2.2vw;
-    max-width: 50%;
-    padding: 8px 12px;
+#weather {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding-top: 12px;
+    margin-top: 12px;
     font-size: 13px;
-    border-radius: 7px;
+}
+
+#route-totals[hidden] + #weather {
+    margin: 0 0 8px;
+    padding-top: 0;
+    border: 0;
+}
+
+#diagnostics {
+    font-size: 14px;
+}
+
+#route-totals:not([hidden]) ~ #diagnostics {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+#warnings {
+    margin-top: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+#warnings p + p {
+    margin-top: 4px;
+}
+
+#retry-route {
+    margin-bottom: -8px;
+}
+
+/* route legend */
+.route-legend {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    flex-shrink: 0;
+    gap: 16px;
+    margin: auto 0 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+.route-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.route-legend i {
+    width: 18px;
+    height: 5px;
+    border-radius: 4px;
+}
+
+.route-legend:not([hidden]) + .profile {
+    margin-top: 0;
 }
 
 /* elevation */
@@ -246,12 +398,16 @@ main,
 }
 
 .elevation {
+    position: relative;
     flex: 1;
     width: 100%;
     min-width: 0;
     height: 40px;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+}
+
+#elevation-chart {
+    display: block;
+    stroke-width: 2px;
 }
 
 .altitudes {
@@ -262,7 +418,7 @@ main,
 }
 
 .profile[open] .elevation {
-    height: 96px;
+    height: 160px;
 }
 
 .profile[open] .icon {

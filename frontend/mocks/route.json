@@ -3,7 +3,7 @@
     "errorCode": null,
     "diagnosticMessage": null,
     "totalTimeMinutes": 105,
-    "totalEffortWeight": 480,
+    "totalEffortWeight": 189,
     "maxEdgeDifficulty": 5.2,
     "minPossibleTimeMinutes": 105,
     "minRequiredDifficultyThreshold": null,
@@ -79,6 +79,7 @@
             "elevationMeters": 2290
         }
     ],
+    "edgeDifficulties": [3.4, 3.8, 3.2, 4.1, 4.4, 5.2, 2.1, 3.7, 3.5],
     "appliedWeather": {
         "precipitationMmPerHour": 0,
         "windSpeedMetersPerSec": 5,

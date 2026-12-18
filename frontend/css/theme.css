@@ -31,6 +31,7 @@ body,
 .settings,
 .planner fieldset label,
 select,
+.point input,
 .number-field {
     color: #20372d;
 }
@@ -49,7 +50,7 @@ legend,
 
 .panel,
 #results,
-#diagnostics {
+.suggestions {
     background-color: #fff;
     box-shadow:
         0 2px 6px #19311f0c,
@@ -70,6 +71,7 @@ legend,
 
 /* form */
 select,
+.point input,
 .number-field {
     background-color: #fff;
     border: 1px solid #ccd7cf;
@@ -81,7 +83,8 @@ select {
         linear-gradient(-45deg, transparent 47%, #566a60 48% 68%, transparent 69%);
 }
 
-input[type="radio"] {
+input[type="radio"],
+input[type="checkbox"] {
     accent-color: #286047;
 }
 
@@ -109,13 +112,41 @@ input[type="radio"] {
     background-color: #b64f37;
 }
 
+.stop-point::before {
+    background-color: #c47307;
+}
+
+.suggestions {
+    border: 1px solid #ccd7cf;
+}
+
+.suggestions [role="option"]:hover,
+.suggestions [aria-selected="true"] {
+    background-color: #e3efe7;
+}
+
+.suggestions small,
+#route-totals:not([hidden]) ~ #diagnostics {
+    color: #566a60;
+}
+
+#weather {
+    border-top: 1px solid #e0e7e1;
+}
+
+#warnings {
+    color: #73400c;
+    background-color: #fff1d2;
+    border-left: 3px solid #c47307;
+}
+
 /* results */
-.stats>div+div {
+.stats > div:not(:nth-child(3n + 1)) {
     border-left: 1px solid #e0e7e1;
 }
 
 .elevation {
-    background-image: url('../assets/images/elevation.svg');
+    color: #275b42;
 }
 
 /* dark */
@@ -131,6 +162,7 @@ html[data-theme="dark"] {
 [data-theme="dark"] .settings,
 [data-theme="dark"] .planner fieldset label,
 [data-theme="dark"] select,
+[data-theme="dark"] .point input,
 [data-theme="dark"] .number-field {
     color: #eff6ef;
 }
@@ -149,7 +181,7 @@ html[data-theme="dark"] {
 
 [data-theme="dark"] .panel,
 [data-theme="dark"] #results,
-[data-theme="dark"] #diagnostics {
+[data-theme="dark"] .suggestions {
     background-color: #192822;
     box-shadow: 0 4px 20px #0003;
 }
@@ -164,6 +196,7 @@ html[data-theme="dark"] {
 
 /* dark form */
 [data-theme="dark"] select,
+[data-theme="dark"] .point input,
 [data-theme="dark"] .number-field {
     background-color: #20332b;
     border-color: #44594e;
@@ -175,7 +208,8 @@ html[data-theme="dark"] {
         linear-gradient(-45deg, transparent 47%, #b0c3b9 48% 68%, transparent 69%);
 }
 
-[data-theme="dark"] input[type="radio"] {
+[data-theme="dark"] input[type="radio"],
+[data-theme="dark"] input[type="checkbox"] {
     accent-color: #add8b7;
 }
 
@@ -202,24 +236,47 @@ html[data-theme="dark"] {
     background-color: #ff977e;
 }
 
+[data-theme="dark"] .stop-point::before {
+    background-color: #f3bc61;
+}
+
+[data-theme="dark"] .suggestions,
+[data-theme="dark"] #weather {
+    border-color: #44594e;
+}
+
+[data-theme="dark"] .suggestions [role="option"]:hover,
+[data-theme="dark"] .suggestions [aria-selected="true"] {
+    background-color: #304c3e;
+}
+
+[data-theme="dark"] .suggestions small,
+[data-theme="dark"] #route-totals:not([hidden]) ~ #diagnostics {
+    color: #b0c3b9;
+}
+
+[data-theme="dark"] #warnings {
+    color: #ffe6b9;
+    background-color: #46341f;
+    border-color: #eeb052;
+}
+
 /* dark results */
-[data-theme="dark"] .stats>div+div {
+[data-theme="dark"] .stats > div {
     border-color: #354a40;
 }
 
 [data-theme="dark"] .elevation {
-    background-image: url('../assets/images/elevation-dark.svg');
+    color: #abdbb9;
 }
 
 /* map markers */
 .poi-marker {
     cursor: pointer;
     display: block;
-    background-color: currentColor;
     -webkit-mask: url('../assets/icons/pointer.svg') center / contain no-repeat;
     mask: url('../assets/icons/pointer.svg') center / contain no-repeat;
     background-color: #8b8b8b;
-    box-shadow: 10px 10px 10px #12201b;
 }
 
 .poi-marker.is-start {
@@ -235,6 +292,26 @@ html[data-theme="dark"] {
 }
 
 /* route */
+.route-legend .easy {
+    background-color: #168052;
+}
+
+.route-legend .moderate {
+    background-color: #c47307;
+}
+
+.route-legend .hard {
+    background-color: #c1373e;
+}
+
+.profile-marker {
+    pointer-events: none;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background-color: #275b42;
+    box-shadow: 0 0 0 2px #143522, 0 2px 6px #14352266;
+}
+
 #map .leaflet-overlay-pane {
     stroke: #275b42;
     stroke-width: 5px;

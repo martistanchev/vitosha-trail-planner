@@ -34,5 +34,77 @@
         "longitude": 23.290052,
         "elevationMeters": 2278.2,
         "nearestNodeId": 220
+    },
+    {
+        "id": 5,
+        "name": "Бояна",
+        "category": "landmark",
+        "latitude": 42.6443,
+        "longitude": 23.2661,
+        "elevationMeters": 750,
+        "nearestNodeId": 301
+    },
+    {
+        "id": 6,
+        "name": "Боянски водопад",
+        "category": "landmark",
+        "latitude": 42.6294,
+        "longitude": 23.2538,
+        "elevationMeters": 1260,
+        "nearestNodeId": 302
+    },
+    {
+        "id": 7,
+        "name": "Хижа Момина скала",
+        "category": "hut",
+        "latitude": 42.6243,
+        "longitude": 23.2418,
+        "elevationMeters": 1485,
+        "nearestNodeId": 303
+    },
+    {
+        "id": 8,
+        "name": "Княжево",
+        "category": "landmark",
+        "latitude": 42.6587,
+        "longitude": 23.2418,
+        "elevationMeters": 680,
+        "nearestNodeId": 304
+    },
+    {
+        "id": 9,
+        "name": "Златни мостове",
+        "category": "landmark",
+        "latitude": 42.6099,
+        "longitude": 23.2325,
+        "elevationMeters": 1390,
+        "nearestNodeId": 305
+    },
+    {
+        "id": 10,
+        "name": "Хижа Кумата",
+        "category": "hut",
+        "latitude": 42.5977,
+        "longitude": 23.2417,
+        "elevationMeters": 1725,
+        "nearestNodeId": 306
+    },
+    {
+        "id": 11,
+        "name": "Заслон Самара",
+        "category": "shelter",
+        "latitude": 42.58,
+        "longitude": 23.247,
+        "elevationMeters": 2080,
+        "nearestNodeId": 307
+    },
+    {
+        "id": 12,
+        "name": "Хижа Еделвайс",
+        "category": "hut",
+        "latitude": 42.6016,
+        "longitude": 23.2267,
+        "elevationMeters": 1670,
+        "nearestNodeId": 308
     }
 ]

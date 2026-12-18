@@ -1,0 +1,8 @@
+services:
+  vitosha-routing-app:
+    volumes:
+      - ./frontend/index.html:/app/wwwroot/index.html:ro
+      - ./frontend/assets:/app/wwwroot/assets:ro
+      - ./frontend/css:/app/wwwroot/css:ro
+      - ./frontend/js:/app/wwwroot/js:ro
+      - ./frontend/config.live.js:/app/wwwroot/config.js:ro
