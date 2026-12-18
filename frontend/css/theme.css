@@ -115,7 +115,7 @@ input[type="radio"] {
 }
 
 .elevation {
-    background-image: url('../assets/images/elevation.svg');
+    color: #275b42;
 }
 
 /* dark */
@@ -208,7 +208,7 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .elevation {
-    background-image: url('../assets/images/elevation-dark.svg');
+    color: #abdbb9;
 }
 
 /* map markers */

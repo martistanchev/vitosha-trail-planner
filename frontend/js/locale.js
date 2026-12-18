@@ -22,8 +22,8 @@ const translations = {
         cherni: 'Cherni Vrah',
         smallRezen: 'Malak Rezen',
         bigRezen: 'Golyam Rezen',
-        startHeight: '1,810 m',
-        endHeight: '2,290 m',
+        startHeight: '{value} m',
+        endHeight: '{value} m',
         smallHeight: '2,182 m',
         bigHeight: '2,278 m',
         newRoute: 'New route',
@@ -81,8 +81,8 @@ const translations = {
         cherni: 'Черни връх',
         smallRezen: 'Малък Резен',
         bigRezen: 'Голям Резен',
-        startHeight: '1810 м',
-        endHeight: '2290 м',
+        startHeight: '{value} м',
+        endHeight: '{value} м',
         smallHeight: '2182 м',
         bigHeight: '2278 м',
         newRoute: 'Нов маршрут',
@@ -163,6 +163,8 @@ function initLanguage() {
         document.querySelectorAll('[data-label]').forEach((element) => {
             element.setAttribute('aria-label', copy[element.dataset.label]);
         });
+
+        refreshElevation();
     }
 
     select.value = getPreference('language', ['auto', 'bg', 'en']);

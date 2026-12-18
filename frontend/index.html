@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./css/responsive.css">
 
     <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 
     <script defer src="./js/locale.js"></script>
     <script defer src="./js/theme.js"></script>
@@ -192,17 +193,18 @@
                 <summary>
                     <strong data-text="profile">Elevation profile</strong>
 
-                    <span class="elevation" aria-hidden="true"></span>
+                    <span class="elevation">
+                        <canvas id="elevation-chart" role="img" data-label="profile"
+                            aria-label="Elevation profile"></canvas>
+                    </span>
 
                     <span class="icon chevron-icon" aria-hidden="true"></span>
                 </summary>
 
                 <div class="altitudes">
-                    <span data-text="startHeight">1,810 m</span>
-                    <span data-text="endHeight">2,290 m</span>
+                    <span data-text="startHeight"></span>
+                    <span data-text="endHeight"></span>
                 </div>
-
-                <canvas id="elevation-chart" hidden></canvas>
             </details>
 
             <!-- api results -->

@@ -246,12 +246,16 @@ main,
 }
 
 .elevation {
+    position: relative;
     flex: 1;
     width: 100%;
     min-width: 0;
     height: 40px;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+}
+
+#elevation-chart {
+    display: block;
+    stroke-width: 2px;
 }
 
 .altitudes {
@@ -262,7 +266,7 @@ main,
 }
 
 .profile[open] .elevation {
-    height: 96px;
+    height: 160px;
 }
 
 .profile[open] .icon {

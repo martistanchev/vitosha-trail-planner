@@ -46,7 +46,11 @@ function initTheme() {
             theme = system.matches || isNight(new Date(), coordinates) ? 'dark' : 'light';
         }
 
-        document.documentElement.dataset.theme = theme;
+        if (document.documentElement.dataset.theme !== theme) {
+            document.documentElement.dataset.theme = theme;
+            refreshElevation();
+        }
+
         automatic.hidden = select.value !== 'auto';
     }
 

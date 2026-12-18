@@ -20,8 +20,7 @@ function initPreview() {
 
   let controller;
 
-  // stats still use sample data
-  document.getElementById("profile").hidden = !useMocks;
+  profilePanel.hidden = !window.Chart;
 
   function showMessage(key, value = "") {
     message.dataset.text = key;
@@ -99,7 +98,7 @@ function initPreview() {
         return;
       }
 
-      renderResults(result);
+      const points = renderResults(result);
 
       showMessage(useMocks ? "demo" : "routeReady");
 
@@ -107,6 +106,10 @@ function initPreview() {
         document.body.classList.add("show-result");
         edit.focus({ preventScroll: true });
         window.scrollTo(0, 0);
+      }
+
+      if (window.Chart) {
+        renderElevation(points);
       }
 
       renderRoute(map, result.pathNodes, mobile.matches);
