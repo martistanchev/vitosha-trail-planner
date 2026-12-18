@@ -235,6 +235,18 @@ html[data-theme="dark"] {
 }
 
 /* route */
+.route-legend .easy {
+    background-color: #168052;
+}
+
+.route-legend .moderate {
+    background-color: #c47307;
+}
+
+.route-legend .hard {
+    background-color: #c1373e;
+}
+
 .profile-marker {
     pointer-events: none;
     border: 3px solid #fff;

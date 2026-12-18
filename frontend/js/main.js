@@ -62,7 +62,7 @@ function initPreview() {
     controller?.abort();
 
     clearProfilePosition();
-    routeLine.remove();
+    clearRoute();
 
     results.hidden = true;
     message.hidden = true;
@@ -113,7 +113,7 @@ function initPreview() {
         renderElevation(points);
       }
 
-      renderRoute(map, result.pathNodes, mobile.matches);
+      renderRoute(map, result, mobile.matches);
     } catch (error) {
       if (error.name === "AbortError") return;
 
@@ -135,7 +135,7 @@ function initPreview() {
   form.addEventListener("input", showPlanner);
 
   profilePanel.addEventListener("toggle", () => {
-    if (results.hidden || !map.hasLayer(routeLine)) return;
+    if (results.hidden || !map.hasLayer(routeLines)) return;
 
     if (!profilePanel.open) clearProfilePosition();
     fitRoute(map, mobile.matches);

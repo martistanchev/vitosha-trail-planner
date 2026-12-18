@@ -1,14 +1,14 @@
-const routeLine = L.polyline([], {
-    renderer: L.canvas(),
-    interactive: false
-});
+const routeLines = L.featureGroup();
+const routeRenderer = L.canvas();
+const routeLegend = document.getElementById('route-legend');
 
+let routePoints = [];
 let profileMarker;
 
 function showProfileMarker(index) {
-    const position = routeLine.getLatLngs()[index];
+    const position = routePoints[index];
 
-    if (!position || !map.hasLayer(routeLine)) {
+    if (!position || !map.hasLayer(routeLines)) {
         profileMarker?.remove();
         return;
     }
@@ -87,21 +87,65 @@ function createPoiPopup(poi, marker) {
     return popup;
 }
 
-function renderRoute(map, pathNodes, isMobile) {
-    const points = pathNodes.map((node) => [
+function clearRoute() {
+    routeLines.remove();
+    routeLines.clearLayers();
+    routePoints = [];
+    routeLegend.hidden = true;
+}
+
+function renderRoute(map, result, isMobile) {
+    const { pathNodes, edgeDifficulties } = result;
+    const style = getComputedStyle(map.getPane('overlayPane'));
+
+    // keep the original order for the chart
+    routePoints = pathNodes.map((node) => [
         node.latitude,
         node.longitude
     ]);
 
-    const style = getComputedStyle(map.getPane('overlayPane'));
+    function drawLine(points, color) {
+        L.polyline(points, {
+            renderer: routeRenderer,
+            interactive: false,
+            weight: parseFloat(style.strokeWidth),
+            color
+        }).addTo(routeLines);
+    }
 
-    routeLine.setStyle({
-        color: style.stroke,
-        weight: parseFloat(style.strokeWidth)
-    });
+    const hasDifficulties = Array.isArray(edgeDifficulties)
+        && edgeDifficulties.length === routePoints.length - 1
+        && edgeDifficulties.every((value) => Number.isFinite(value) && value >= 1 && value <= 10);
 
-    routeLine.setLatLngs(points).addTo(map);
+    routeLegend.hidden = !hasDifficulties;
 
+    if (hasDifficulties) {
+        const segments = { easy: [], moderate: [], hard: [] };
+
+        edgeDifficulties.forEach((value, index) => {
+            const segment = [routePoints[index], routePoints[index + 1]];
+
+            if (value < 3) {
+                segments.easy.push(segment);
+            } else if (value <= 5) {
+                segments.moderate.push(segment);
+            } else {
+                segments.hard.push(segment);
+            }
+        });
+
+        // one layer per colour, keep separate stretches apart
+        Object.entries(segments).forEach(([level, lines]) => {
+            if (!lines.length) return;
+
+            const swatch = routeLegend.querySelector('.' + level);
+            drawLine(lines, getComputedStyle(swatch).backgroundColor);
+        });
+    } else {
+        drawLine(routePoints, style.stroke);
+    }
+
+    routeLines.addTo(map);
     map.closePopup();
     fitRoute(map, isMobile);
 }
@@ -121,16 +165,19 @@ function fitRoute(map, isMobile) {
         const message = document.getElementById('diagnostics');
         const profile = document.getElementById('profile');
 
+        const top = message.getBoundingClientRect().bottom + 24;
+        const bottom = profile.offsetHeight + routeLegend.offsetHeight + 56;
+
+        // short screens with the chart open
+        const hasSpace = top + bottom + 64 <= map.getSize().y;
+
         options.paddingTopLeft = [
             planner.getBoundingClientRect().right + 24,
-            message.getBoundingClientRect().bottom + 24
+            hasSpace ? top : 32
         ];
 
-        options.paddingBottomRight = [
-            64,
-            profile.offsetHeight + 56
-        ];
+        options.paddingBottomRight = [64, hasSpace ? bottom : 32];
     }
 
-    map.fitBounds(routeLine.getBounds(), options);
+    map.fitBounds(routeLines.getBounds(), options);
 }
