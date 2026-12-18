@@ -110,7 +110,7 @@ input[type="radio"] {
 }
 
 /* results */
-.stats>div+div {
+.stats > div:not(:nth-child(3n + 1)) {
     border-left: 1px solid #e0e7e1;
 }
 
@@ -203,7 +203,7 @@ html[data-theme="dark"] {
 }
 
 /* dark results */
-[data-theme="dark"] .stats>div+div {
+[data-theme="dark"] .stats > div {
     border-color: #354a40;
 }
 

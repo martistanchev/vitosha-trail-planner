@@ -186,9 +186,12 @@ main,
 .stats {
     position: absolute;
     display: flex;
+    flex-wrap: wrap;
+    align-content: center;
     align-items: center;
+    row-gap: 12px;
     width: 55%;
-    height: 88px;
+    height: 136px;
     top: 2.2vw;
     right: 2.2vw;
 }
@@ -197,8 +200,9 @@ main,
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
-    flex: 1;
+    width: 33.3333%;
     gap: 4px;
+    text-align: center;
 }
 
 .stats dt {
@@ -217,7 +221,7 @@ main,
 
 #diagnostics {
     position: absolute;
-    top: 140px;
+    top: 188px;
     right: 2.2vw;
     max-width: 50%;
     padding: 8px 12px;

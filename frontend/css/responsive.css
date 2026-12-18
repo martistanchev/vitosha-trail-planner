@@ -84,7 +84,8 @@
     /* results */
     .stats {
         width: 52%;
-        height: 72px;
+        height: 116px;
+        row-gap: 8px;
         top: 16px;
         right: 16px;
     }
@@ -94,7 +95,7 @@
     }
 
     #diagnostics {
-        top: 104px;
+        top: 148px;
         right: 16px;
     }
 
@@ -267,8 +268,9 @@
     }
 
     .stats {
-        height: 68px;
-        margin: 8px 0;
+        height: auto;
+        margin: 16px 0;
+        row-gap: 12px;
     }
 
     .stats dd {

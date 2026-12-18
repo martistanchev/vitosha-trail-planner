@@ -180,10 +180,27 @@
                 </div>
 
                 <div>
-                    <dt data-text="difficulty">Difficulty</dt>
+                    <dt data-text="difficulty">Max difficulty</dt>
                     <dd>
                         <span class="icon difficulty-icon" aria-hidden="true"></span>
                         <span data-text="difficultyValue"></span>
+                    </dd>
+                </div>
+
+                <div>
+                    <dt data-text="ascent">Ascent</dt>
+                    <dd data-text="ascentValue"></dd>
+                </div>
+
+                <div>
+                    <dt data-text="descent">Descent</dt>
+                    <dd data-text="descentValue"></dd>
+                </div>
+
+                <div>
+                    <dt data-text="effort">Effort</dt>
+                    <dd>
+                        <output id="total-effort" data-text="effortValue"></output>
                     </dd>
                 </div>
             </dl>
@@ -208,7 +225,6 @@
             </details>
 
             <!-- api results -->
-            <output id="total-effort" hidden></output>
             <div id="weather" hidden></div>
             <div id="warnings" role="status" hidden></div>
 

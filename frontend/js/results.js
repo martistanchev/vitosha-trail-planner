@@ -4,12 +4,21 @@ const canvas = document.getElementById('elevation-chart');
 
 let elevationChart;
 
-function getProfilePoints(nodes) {
+function getElevationProfile(nodes) {
     let meters = 0;
+    let ascent = 0;
+    let descent = 0;
 
-    return nodes.map((node, index) => {
+    const points = nodes.map((node, index) => {
         if (index > 0) {
             const previous = nodes[index - 1];
+            const change = node.elevationMeters - previous.elevationMeters;
+
+            if (change > 0) {
+                ascent += change;
+            } else {
+                descent -= change;
+            }
 
             meters += map.distance(
                 [previous.latitude, previous.longitude],
@@ -22,6 +31,8 @@ function getProfilePoints(nodes) {
             y: node.elevationMeters
         };
     });
+
+    return { points, ascent, descent };
 }
 
 function setResultValue(key, value) {
@@ -33,7 +44,7 @@ function setResultValue(key, value) {
 }
 
 function renderResults(result) {
-    const { pathNodes, totalTimeMinutes, maxEdgeDifficulty } = result;
+    const { pathNodes, totalTimeMinutes, maxEdgeDifficulty, totalEffortWeight } = result;
 
     const options = Array.from(pointFields.start.options);
 
@@ -50,11 +61,14 @@ function renderResults(result) {
 
     document.getElementById('route-title').textContent = `${start} – ${end}`;
 
-    const points = getProfilePoints(pathNodes);
+    const { points, ascent, descent } = getElevationProfile(pathNodes);
 
     setResultValue('distanceValue', points.at(-1).x);
     setResultValue('timeValue', Math.ceil(totalTimeMinutes));
     setResultValue('difficultyValue', maxEdgeDifficulty);
+    setResultValue('ascentValue', Math.round(ascent));
+    setResultValue('descentValue', Math.round(descent));
+    setResultValue('effortValue', totalEffortWeight ?? '—');
 
     setResultValue('startHeight', points[0].y);
     setResultValue('endHeight', points.at(-1).y);
