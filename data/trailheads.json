@@ -1,0 +1,80 @@
+[
+  {
+    "name": "кв. Бояна",
+    "category": "landmark",
+    "latitude": 42.643206,
+    "longitude": 23.267155
+  },
+  {
+    "name": "кв. Княжево",
+    "category": "landmark",
+    "latitude": 42.645547,
+    "longitude": 23.237657
+  },
+  {
+    "name": "кв. Драгалевци",
+    "category": "landmark",
+    "latitude": 42.624843,
+    "longitude": 23.305929
+  },
+  {
+    "name": "кв. Симеоново",
+    "category": "landmark",
+    "latitude": 42.612675,
+    "longitude": 23.332284
+  },
+  {
+    "name": "с. Бистрица",
+    "category": "landmark",
+    "latitude": 42.581654,
+    "longitude": 23.344879
+  },
+  {
+    "name": "с. Железница",
+    "category": "landmark",
+    "latitude": 42.534325,
+    "longitude": 23.363964
+  },
+  {
+    "name": "м. Ярема",
+    "category": "landmark",
+    "latitude": 42.499696,
+    "longitude": 23.327152
+  },
+  {
+    "name": "с. Ярлово",
+    "category": "landmark",
+    "latitude": 42.472830,
+    "longitude": 23.274645
+  },
+  {
+    "name": "с. Боснек",
+    "category": "landmark",
+    "latitude": 42.490518,
+    "longitude": 23.178621
+  },
+  {
+    "name": "с. Кладница",
+    "category": "landmark",
+    "latitude": 42.567134,
+    "longitude": 23.184346
+  },
+  {
+    "name": "с. Рударци",
+    "category": "landmark",
+    "latitude": 42.581204,
+    "longitude": 23.171823
+  },
+  {
+    "name": "с. Мърчаево",
+    "category": "landmark",
+    "latitude": 42.595758,
+    "longitude": 23.180229
+  },
+  {
+    "name": "с. Владая",
+    "category": "landmark",
+    "latitude": 42.626095,
+    "longitude": 23.204054
+  }
+]
