@@ -1,0 +1,228 @@
+[
+  {
+    "osmId": "way/441934897",
+    "name": "Брезовица",
+    "reason": "Closed/private hut"
+  },
+  {
+    "osmId": "way/441934898",
+    "name": "Брезовица",
+    "reason": "Closed/private hut (duplicate building)"
+  },
+  {
+    "osmId": "way/180212597",
+    "name": "Вила Катеричка",
+    "reason": "Private villa"
+  },
+  {
+    "osmId": "way/299130667",
+    "name": "Вила на Кмета",
+    "reason": "Private villa"
+  },
+  {
+    "osmId": "way/506733904",
+    "name": "Горски дом",
+    "reason": "Closed (OSM description: Не работи)"
+  },
+  {
+    "osmId": "node/4029040909",
+    "name": "Каменно здание",
+    "reason": "Departmental/non-public building"
+  },
+  {
+    "osmId": "way/299130676",
+    "name": "Металург",
+    "reason": "Departmental/closed hut"
+  },
+  {
+    "osmId": "node/2570450275",
+    "name": "ПД Радио",
+    "reason": "Duplicate pin (6.9 m) of Творчески дом \"Витоша\" -БНР way/180212603"
+  },
+  {
+    "osmId": "way/507013065",
+    "name": "Станция на БФС",
+    "reason": "Departmental BFU station"
+  },
+  {
+    "osmId": "way/507957543",
+    "name": "Учебен център \"Трендафила\" на НСлС",
+    "reason": "Departmental training center"
+  },
+  {
+    "osmId": "node/274090337",
+    "name": "х. Трендафила",
+    "reason": "Duplicate pin (8.2 m) of departmental Учебен център \"Трендафила\" на НСлС way/507957543"
+  },
+  {
+    "osmId": "way/100210410",
+    "name": "Хижа Ведра",
+    "reason": "Under renovation (OSM description: В ремонт)"
+  },
+  {
+    "osmId": "way/507957546",
+    "name": "х. \"Адвокат\"",
+    "reason": "Departmental Sofia Bar Association hut (reservation-only)"
+  },
+  {
+    "osmId": "node/4641744542",
+    "name": "х. \"Адвокат\"",
+    "reason": "Departmental Sofia Bar Association hut (duplicate pin)"
+  },
+  {
+    "osmId": "node/4641743876",
+    "name": "х. Филхармония",
+    "reason": "Duplicate pin (3.0 m) of х. \"Пънчето\" (Софийска Филхармония) way/469914851"
+  },
+  {
+    "osmId": "node/1906562254",
+    "name": "х. Артистите",
+    "reason": "Duplicate pin (8.8 m) of Творчески дом на Съюза на Артистите way/180212600"
+  },
+  {
+    "osmId": "way/432984797",
+    "name": "х. Боерица",
+    "reason": "Closed to public (owned by Sofia Municipality, non-operating)"
+  },
+  {
+    "osmId": "way/56057967",
+    "name": "х. Есперанто",
+    "reason": "Closed/departmental Ministry of Agriculture hut"
+  },
+  {
+    "osmId": "way/494189373",
+    "name": "х. Здравец",
+    "reason": "Departmental/non-public rest house (МОСВ PP Vitosha plan)"
+  },
+  {
+    "osmId": "way/508175655",
+    "name": "х. Малинка",
+    "reason": "Closed/non-operating hut"
+  },
+  {
+    "osmId": "way/509441036",
+    "name": "х. Минстрой",
+    "reason": "Closed hut"
+  },
+  {
+    "osmId": "node/3911083559",
+    "name": "х. Панчо Томов",
+    "reason": "Closed/private hut"
+  },
+  {
+    "osmId": "node/8779907627",
+    "name": "х. Планинец",
+    "reason": "Duplicate pin (8.5 m) of way/326138927"
+  },
+  {
+    "osmId": "way/489835045",
+    "name": "х. Погледец",
+    "reason": "Departmental BCCI hut"
+  },
+  {
+    "osmId": "way/278783212",
+    "name": "х. Средец",
+    "reason": "Closed/private hut"
+  },
+  {
+    "osmId": "way/494189375",
+    "name": "х. Сълзица",
+    "reason": "Departmental Ministry of Defense hut"
+  },
+  {
+    "osmId": "node/2885252059",
+    "name": "х. Физкултурник",
+    "reason": "Departmental NSA training base (ПУСБ Проф. Иван Стайков)"
+  },
+  {
+    "osmId": "node/274090342",
+    "name": "х.Северина",
+    "reason": "Private villa"
+  },
+  {
+    "osmId": "way/508175651",
+    "name": "хижа \"Рудничар\"",
+    "reason": "Private villa"
+  },
+  {
+    "osmId": "way/392680123",
+    "name": "хижа Селимица",
+    "reason": "Closed long-term since April 2025 (sold, reopening unknown)"
+  },
+  {
+    "osmId": "way/509434228",
+    "name": "хижа на Горско стопанство",
+    "reason": "Departmental forestry hut"
+  },
+  {
+    "osmId": "node/3959160191",
+    "name": "Ушите",
+    "reason": "Permanently locked shelter (peak Ушите node/274078133 is kept)"
+  },
+
+  {
+    "osmId": "node/3170027273",
+    "name": "no water!",
+    "reason": "Dry drinking fountain"
+  },
+  {
+    "osmId": "node/10313355609",
+    "name": "no water!",
+    "reason": "Dry spring"
+  },
+  {
+    "osmId": "node/3725935769",
+    "name": "Чакало",
+    "reason": "Hunter's blind tagged as shelter"
+  },
+  {
+    "osmId": "way/25236640",
+    "name": "яз. Студена",
+    "reason": "Restricted drinking-water reservoir (centroid 241 m offshore)"
+  },
+  {
+    "osmId": "way/152028610",
+    "name": "Водохващане 1903г.",
+    "reason": "Water intake infrastructure, not a hiking POI"
+  },
+  {
+    "osmId": "node/10840972686",
+    "name": "Бент",
+    "reason": "Weir tagged as waterfall"
+  },
+  {
+    "osmId": "way/187644773",
+    "name": "Църква „Успение Богородично“",
+    "reason": "Church building inside Dragalevtsi Monastery (duplicate pin)"
+  },
+  {
+    "osmId": "relation/5491731",
+    "name": "Златните мостове",
+    "reason": "Large scree polygon duplicating attraction node/3133063017"
+  },
+  {
+    "osmId": "way/393035740",
+    "name": "заслон Меча чешма",
+    "reason": "Duplicate pin (0.3 m) of node/1940268297"
+  },
+  {
+    "osmId": "node/9210048930",
+    "name": "Копитото",
+    "reason": "Duplicate pin (1.7 m) of peak node/7526890742"
+  },
+  {
+    "osmId": "node/8087588724",
+    "name": "ЗАСЛОНЪТ",
+    "reason": "Duplicate pin (4.6 m) of Заслон 2050 node/7862291528"
+  },
+  {
+    "osmId": "node/4965887320",
+    "name": "Алекови водопади",
+    "reason": "Duplicate locality pin (4.3 m) of Горен Алеков водопад node/9648715720"
+  },
+  {
+    "osmId": "node/9142523624",
+    "name": "Great Sight over Sofia",
+    "reason": "Duplicate viewpoint pin (12.3 m) of peak Камен дел node/3001939533"
+  }
+]
