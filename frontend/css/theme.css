@@ -20,7 +20,7 @@ html {
 
 body {
     font-family: Inter, Arial, sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.4;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
@@ -286,49 +286,80 @@ html[data-theme="dark"] {
 }
 
 /* markers */
-#map .poi-marker::before {
+#map .poi-marker::before,
+#map .poi-marker::after {
     content: "";
     position: absolute;
     inset: 0;
+    pointer-events: none;
+}
+
+#map .poi-marker::before {
     border: 2px solid #fff;
     border-radius: 50%;
-    background: #fff url('../assets/icons/walk.svg') center / 18px 18px no-repeat;
+    background-color: #fff;
     box-shadow: 0 1px 4px #17251e55, 0 3px 10px #17251e24;
+}
+
+#map .poi-marker::after {
+    background-color: #152821;
+    -webkit-mask: url('../assets/icons/walk.svg') center / 18px 18px no-repeat;
+    mask: url('../assets/icons/walk.svg') center / 18px 18px no-repeat;
 }
 
 #map.overview .poi-marker:not(.is-start, .is-end, .is-stop, :hover, :focus-visible)::before {
     inset: 4px;
-    background-size: 15px 15px;
+}
+
+#map.overview .poi-marker:not(.is-start, .is-end, .is-stop, :hover, :focus-visible)::after {
+    -webkit-mask-size: 15px 15px;
+    mask-size: 15px 15px;
+}
+
+#map .poi-marker.is-start::before {
+    background-color: #228451;
+}
+
+#map .poi-marker.is-end::before {
+    background-color: #cf4e38;
+}
+
+#map .poi-marker.is-stop::before {
+    background-color: #ffb82e;
+}
+
+#map .poi-marker.is-start::after,
+#map .poi-marker.is-end::after {
+    background-color: #fff;
 }
 
 #map .poi-marker:hover::before,
 #map .poi-marker:focus-visible::before {
-    border-color: #ffc354;
+    box-shadow: 0 0 0 2px #20372d, 0 3px 10px #17251e44;
 }
 
-.poi-marker.is-start::after,
-.poi-marker.is-end::after,
-.poi-marker.is-stop::after {
-    content: "";
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    width: 13px;
-    height: 13px;
-    border: 2px solid #fff;
-    border-radius: 50%;
+/* place name */
+#map .place-label {
+    width: max-content;
+    max-width: 210px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 9px;
+    color: #152821;
+    background-color: #fff;
+    box-shadow: 0 2px 8px #081b133d;
+    font: 700 13px/1.35 Inter, Arial, sans-serif;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
-.poi-marker.is-start::after {
-    background-color: #228451;
+#map .place-label::before {
+    display: none;
 }
 
-.poi-marker.is-end::after {
-    background-color: #cf4e38;
-}
-
-.poi-marker.is-stop::after {
-    background-color: #ffb82e;
+[data-theme="dark"] #map .place-label {
+    color: #eff6ef;
+    background-color: #192822;
 }
 
 /* popup */
@@ -413,6 +444,11 @@ html[data-theme="dark"] {
 }
 
 /* route */
+.show-result #map .poi-marker:not(.is-start, .is-stop, .is-end) {
+    opacity: 0;
+    pointer-events: none;
+}
+
 .profile-marker {
     pointer-events: none;
     border: 3px solid #fff;
@@ -459,14 +495,13 @@ html[data-theme="dark"] {
 
 /* mobile */
 @media (max-width: 760px) {
+    #map .place-label {
+        max-width: 39vw;
+    }
+
     .panel.header {
         color: #fff;
         background-color: #213e31;
-    }
-
-    .planner::before,
-    #results::before {
-        background-color: #ccd7cf;
     }
 
     .profile summary {
@@ -475,11 +510,6 @@ html[data-theme="dark"] {
 
     [data-theme="dark"] .header {
         background-color: #12201b;
-    }
-
-    [data-theme="dark"] .planner::before,
-    [data-theme="dark"] #results::before {
-        background-color: #44594e;
     }
 
     [data-theme="dark"] .profile summary {

@@ -180,7 +180,7 @@ function renderElevation(points) {
                 ticks: {
                     color,
                     callback: formatDistance,
-                    maxTicksLimit: 5
+                    count: 5
                 }
             },
             y: {
