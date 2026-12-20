@@ -3,7 +3,23 @@ using Microsoft.Extensions.Options;
 using VitoshaRouter.Application;
 using VitoshaRouter.Application.Interfaces;
 using VitoshaRouter.Domain.Models;
+using VitoshaRouter.Infrastructure.Import;
 using VitoshaRouter.Infrastructure.Weather;
+
+if (args.Contains("--import-data", StringComparer.OrdinalIgnoreCase))
+{
+    VitoshaImportReport report = await VitoshaImportRunner.RunAsync(Directory.GetCurrentDirectory());
+    ImportSummary s = report.Summary;
+
+    Console.WriteLine($"Raw graph: {s.RawVertexCount} vertices, {s.RawSegmentCount} segments, {s.RawPoiCount} POIs");
+    Console.WriteLine($"SCC graph: {s.SccNodeCount} nodes, {s.SccEdgeCount} directed edges");
+    Console.WriteLine($"Snapped POIs: {s.SnappedPoiCount} kept ({s.DroppedPoiCount} dropped > 100 m, {s.DeduplicatedPoiCount} deduplicated)");
+    Console.WriteLine($"Categories: {string.Join(", ", report.PoiCountByCategory.Select(kv => $"{kv.Key}={kv.Value}"))}");
+    Console.WriteLine($"Elevation: {report.MinElevationMeters:F1} m .. {report.MaxElevationMeters:F1} m");
+    Console.WriteLine($"Edge bounds: max length = {report.MaxEdgeLengthMeters:F2} m, max |slope| = {report.MaxAbsSlope:F3}");
+    Console.WriteLine($"Saved DB: {report.DatabasePath}");
+    return;
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
