@@ -47,7 +47,6 @@ function showWeather(result) {
         }
     }
 
-    // the api may also send the same warning as text
     const messages = Array.isArray(result.warnings) ? result.warnings : [];
 
     for (const message of messages) {
