@@ -292,10 +292,7 @@ function initLanguage() {
 
         markers.forEach(({ marker, poi }) => {
             const icon = marker.getElement();
-            if (icon) {
-                icon.title = poi.name + ' · ' + describePoi(poi);
-                icon.setAttribute('aria-label', icon.title);
-            }
+            if (icon) icon.setAttribute('aria-label', poi.name + ' · ' + describePoi(poi));
             if (marker.isPopupOpen()) marker.getPopup().update();
         });
 

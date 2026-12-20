@@ -22,9 +22,9 @@ dd {
 
 h1,
 h2 {
-    font-size: 21px;
+    font-size: 18px;
     line-height: 1.2;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
 }
 
 [hidden] {
@@ -78,14 +78,14 @@ fieldset {
 label {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     min-width: 0;
 }
 
 label,
 legend,
 .hint {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 select,
@@ -93,14 +93,14 @@ select,
 .number-field {
     width: 100%;
     min-width: 0;
-    height: 46px;
-    padding: 0 12px;
-    font-size: 16px;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 14px;
     border-radius: 7px;
 }
 
 select {
-    padding-right: 38px;
+    padding-right: 32px;
     text-overflow: ellipsis;
     appearance: none;
     background-size: 8px 8px;
@@ -119,8 +119,8 @@ input[type="number"] {
 input[type="radio"],
 input[type="checkbox"] {
     margin: 0;
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
 }
 
 .number-field {
@@ -130,7 +130,7 @@ input[type="checkbox"] {
 }
 
 .number-field span {
-    font-size: 13px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -140,7 +140,7 @@ input[type="checkbox"] {
 
 /* shared */
 .panel {
-    border-radius: 12px;
+    border-radius: 10px;
 }
 
 .logo,
@@ -152,8 +152,8 @@ input[type="checkbox"] {
 }
 
 .icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     flex: none;
 }
 
@@ -214,26 +214,26 @@ input[type="checkbox"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .icon-button {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 7px;
 }
 
 .text-button {
     width: fit-content;
-    min-height: 40px;
-    font-size: 15px;
+    min-height: 34px;
+    font-size: 14px;
     font-weight: 700;
 }
 
 .primary {
     width: 100%;
-    min-height: 49px;
-    padding: 8px 16px;
+    min-height: 42px;
+    padding: 7px 14px;
     font-weight: 700;
     border-radius: 7px;
 }
@@ -241,8 +241,8 @@ input[type="checkbox"] {
 .check {
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    min-height: 32px;
+    gap: 6px;
+    min-height: 28px;
     cursor: pointer;
 }
 

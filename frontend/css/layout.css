@@ -5,7 +5,7 @@ body {
     flex-direction: column;
     width: 100%;
     height: 100dvh;
-    padding: 2.2vw;
+    padding: 1.75vw;
     overflow: hidden;
     isolation: isolate;
 }
@@ -19,9 +19,9 @@ main,
 .header,
 .settings,
 .planner {
-    width: 26vw;
-    min-width: 334px;
-    max-width: 382px;
+    width: 24vw;
+    min-width: 300px;
+    max-width: 332px;
 }
 
 .header,
@@ -43,28 +43,28 @@ main,
 /* header */
 .header {
     flex-shrink: 0;
-    height: 72px;
-    padding: 0 12px 0 24px;
+    height: 58px;
+    padding: 0 10px 0 18px;
 }
 
 .header h1 {
-    gap: 12px;
+    gap: 9px;
 }
 
 .logo {
-    width: 37px;
-    height: 30px;
+    width: 31px;
+    height: 25px;
 }
 
 /* settings */
 .settings {
     position: fixed;
-    top: 88px;
+    top: 70px;
     left: 0;
     right: auto;
     bottom: 0;
-    margin: 2.2vw;
-    padding: 24px;
+    margin: 1.75vw;
+    padding: 18px;
     overflow: auto;
     border: 0;
 }
@@ -72,7 +72,7 @@ main,
 .settings:popover-open {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
 }
 
 .settings .text-button {
@@ -106,12 +106,12 @@ main,
 
 /* point popup */
 #map .place-popup {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 #map .place-popup .leaflet-popup-content-wrapper {
-    padding: 14px 16px 21px;
-    border-radius: 24px;
+    padding: 12px 14px 19px;
+    border-radius: 20px;
     box-shadow: none;
     -webkit-mask-image: radial-gradient(ellipse 32px 10px at 50% 100%, transparent 94%, #000 100%);
     mask-image: radial-gradient(ellipse 32px 10px at 50% 100%, transparent 94%, #000 100%);
@@ -138,7 +138,7 @@ main,
 .place-name {
     display: block;
     padding-right: 22px;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.2;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
@@ -153,7 +153,7 @@ main,
 }
 
 .place-info {
-    margin: 5px 0 12px;
+    margin: 4px 0 9px;
     font-size: 12px;
 }
 
@@ -189,20 +189,20 @@ main,
 /* planner */
 .planner {
     min-height: 0;
-    margin: 16px 0;
-    padding: 24px;
+    margin: 12px 0;
+    padding: 18px;
     overflow: auto;
     scrollbar-width: thin;
 }
 
 .planner .section-head {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .points {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 .point {
@@ -210,21 +210,22 @@ main,
 }
 
 .point label {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .point input {
-    padding-left: 34px;
+    padding-left: 29px;
+    min-width: 0;
     text-overflow: ellipsis;
 }
 
 .point::before {
     content: "";
     position: absolute;
-    width: 10px;
-    height: 10px;
-    left: 14px;
-    bottom: 18px;
+    width: 8px;
+    height: 8px;
+    left: 12px;
+    bottom: 16px;
     border-radius: 50%;
     pointer-events: none;
 }
@@ -240,13 +241,13 @@ main,
 
 .point-actions .text-button,
 .load-points .text-button {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 #stops {
     margin: 0;
     padding: 0;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 #stops span {
@@ -258,7 +259,7 @@ main,
 }
 
 .waypoints {
-    margin: 4px 0 12px;
+    margin: 2px 0 8px;
 }
 
 .waypoints[open] .icon {
@@ -267,11 +268,11 @@ main,
 
 #point-hint,
 .load-points {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 #examples {
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
 /* search */
@@ -290,8 +291,8 @@ main,
 }
 
 .suggestions li {
-    padding: 8px 10px;
-    font-size: 14px;
+    padding: 7px 9px;
+    font-size: 13px;
     border-radius: 4px;
     overflow-wrap: anywhere;
 }
@@ -309,7 +310,7 @@ main,
 .limits {
     display: flex;
     align-items: flex-end;
-    gap: 12px;
+    gap: 10px;
 }
 
 .limits label {
@@ -317,20 +318,20 @@ main,
 }
 
 .planner fieldset {
-    margin: 14px 0;
+    margin: 10px 0;
 }
 
 .planner legend {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .planner fieldset label {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    padding: 4px 0;
-    font-size: 15px;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -341,18 +342,20 @@ main,
 
 .summary {
     position: absolute;
-    width: 55%;
+    width: 48%;
+    max-width: 660px;
     max-height: 45vh;
-    top: 2.2vw;
-    right: 2.2vw;
-    padding: 16px 20px;
+    top: 1.75vw;
+    right: 1.75vw;
+    padding: 14px 16px;
     overflow: auto;
     overflow-wrap: anywhere;
     scrollbar-width: thin;
 }
 
 #route-title {
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1.3;
 }
 
 #visit-order {
@@ -364,8 +367,8 @@ main,
     flex-wrap: wrap;
     align-content: center;
     align-items: center;
-    row-gap: 12px;
-    margin: 16px 0 0;
+    row-gap: 10px;
+    margin: 12px 0 0;
 }
 
 .stats > div {
@@ -373,19 +376,20 @@ main,
     flex-direction: column-reverse;
     align-items: center;
     width: 33.3333%;
-    gap: 4px;
+    gap: 2px;
     text-align: center;
 }
 
 .stats dt {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .stats dd {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 24px;
+    gap: 6px;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
     line-height: 1.2;
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -395,10 +399,10 @@ main,
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 6px 12px;
-    padding-top: 12px;
-    margin-top: 12px;
-    font-size: 13px;
+    gap: 4px 10px;
+    padding-top: 9px;
+    margin-top: 10px;
+    font-size: 12px;
 }
 
 #route-totals[hidden] + #weather {
@@ -408,7 +412,7 @@ main,
 }
 
 #diagnostics {
-    font-size: 14px;
+    font-size: 13px;
 }
 
 #route-totals:not([hidden]) ~ #diagnostics {
@@ -417,9 +421,9 @@ main,
 }
 
 #warnings {
-    margin-top: 12px;
-    padding: 10px 12px;
-    font-size: 13px;
+    margin-top: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
     border-radius: 6px;
 }
 
@@ -441,13 +445,14 @@ main,
 .profile summary {
     display: flex;
     align-items: center;
-    gap: 24px;
-    min-height: 76px;
-    padding: 12px 24px;
+    gap: 16px;
+    min-height: 60px;
+    padding: 10px 18px;
+    font-size: 13px;
 }
 
 .profile summary strong {
-    width: 155px;
+    width: 138px;
     flex-shrink: 0;
 }
 
@@ -456,7 +461,7 @@ main,
     flex: 1;
     width: 100%;
     min-width: 0;
-    height: 40px;
+    height: 34px;
 }
 
 #elevation-chart {
@@ -467,12 +472,12 @@ main,
 .altitudes {
     display: flex;
     justify-content: space-between;
-    margin: 0 68px 16px 203px;
+    margin: 0 52px 12px 172px;
     font-size: 12px;
 }
 
 .profile[open] .elevation {
-    height: 160px;
+    height: 136px;
 }
 
 .profile[open] .icon {

@@ -66,6 +66,8 @@ async function planRoute(request, signal) {
     let result;
 
     if (useMocks) {
+        console.log('mocs');
+        
         const sample = Object.values(demo).find(({ request: saved }) => {
             return saved.startNodeId === request.startNodeId
                 && saved.endNodeId === request.endNodeId

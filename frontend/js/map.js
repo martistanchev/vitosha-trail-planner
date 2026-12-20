@@ -116,14 +116,26 @@ function renderPois(map, pois) {
     });
 
     return pois.map((poi) => {
-        const title = poi.name + ' · ' + describePoi(poi);
         const marker = L.marker([poi.latitude, poi.longitude], {
             icon,
-            title,
             riseOnHover: true
         }).addTo(map);
 
-        marker.getElement().setAttribute('aria-label', title);
+        marker.getElement().setAttribute('aria-label', poi.name + ' · ' + describePoi(poi));
+
+        const name = document.createElement('span');
+        name.textContent = poi.name;
+
+        marker.bindTooltip(name, {
+            className: 'place-label',
+            offset: [15, 0],
+            opacity: 1
+        });
+
+        marker.on('popupopen tooltipopen', () => {
+            if (marker.isPopupOpen()) marker.closeTooltip();
+        });
+
         marker.bindPopup(() => createPoiPopup(poi, marker), {
             className: 'place-popup',
             minWidth: 232,
