@@ -60,7 +60,7 @@ function showWeather(result) {
         else alerts.add(message);
     }
 
-    if (weather.hidden && !result.sketch && result.isSuccess) alerts.add('noWeather');
+    if (weather.hidden && result.isSuccess) alerts.add('noWeather');
 
     if (result.isSuccess && !window.Chart) alerts.add('chartFailed');
 

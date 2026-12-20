@@ -60,6 +60,16 @@
             </label>
 
             <label>
+                <span data-text="mapStyle">Map style</span>
+                <select id="map-style">
+                    <option value="satellite" data-text="satellite">Satellite</option>
+                    <option value="standard" data-text="standardMap">Standard</option>
+                </select>
+            </label>
+
+            <p class="hint" id="map-fallback" role="status" data-text="mapFallback" hidden></p>
+
+            <label>
                 <span data-text="appearance">Theme</span>
                 <select id="theme">
                     <option value="auto" data-text="auto">Automatic</option>
@@ -88,6 +98,21 @@
         <!-- map -->
         <section class="map" aria-label="Map" data-label="map">
             <div id="map"></div>
+
+            <template id="poi-popup">
+                <div class="place">
+                    <strong class="place-name"></strong>
+                    <div class="place-info">
+                        <span class="place-category"></span>
+                        <span class="place-height"></span>
+                    </div>
+                    <div class="place-actions">
+                        <button type="button" data-role="start"></button>
+                        <button type="button" data-role="stop"></button>
+                        <button type="button" data-role="end"></button>
+                    </div>
+                </div>
+            </template>
         </section>
 
         <!-- planner -->
@@ -198,6 +223,7 @@
                     <option value="storm" data-text="caseStorm">4. Storm</option>
                     <option value="fallback" data-text="caseFallback">5. Backup weather</option>
                     <option value="loop" data-text="caseLoop">6. Round trip</option>
+                    <option value="blocked" data-text="caseBlocked">7. No feasible route</option>
                 </select>
             </label>
         </form>
@@ -266,13 +292,6 @@
 
             <div id="route-details" hidden>
                 <!-- difficulty -->
-                <div class="panel route-legend" id="route-legend" hidden>
-                    <strong data-text="segmentDifficulty">Difficulty</strong>
-                    <span><i class="easy" aria-hidden="true"></i>&lt; 3</span>
-                    <span><i class="moderate" aria-hidden="true"></i>3–5</span>
-                    <span><i class="hard" aria-hidden="true"></i>&gt; 5</span>
-                </div>
-
                 <details class="panel profile" id="profile">
                     <summary>
                         <strong data-text="profile">Elevation profile</strong>

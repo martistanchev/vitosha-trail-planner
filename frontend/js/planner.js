@@ -101,9 +101,15 @@ function updatePoints() {
         const icon = marker.getElement();
         if (!icon) return;
 
-        icon.classList.toggle('is-start', poi === selection.start);
-        icon.classList.toggle('is-end', !loop && poi === selection.end);
-        icon.classList.toggle('is-stop', selection.stops.includes(poi));
+        const isStart = poi === selection.start;
+        const isEnd = !loop && poi === selection.end;
+        const isStop = selection.stops.includes(poi);
+
+        icon.classList.toggle('is-start', isStart);
+        icon.classList.toggle('is-end', isEnd);
+        icon.classList.toggle('is-stop', isStop);
+
+        marker.setZIndexOffset(isStart || isEnd || isStop ? 1000 : 0);
 
         if (marker.isPopupOpen()) marker.getPopup().update();
     });
@@ -225,6 +231,8 @@ async function initPointSelection() {
 
     plannerForm.addEventListener('input', cancelLocation);
     plannerForm.addEventListener('submit', cancelLocation);
+
+    if (useMocks) return;
 
     const request = locationRequest;
 
