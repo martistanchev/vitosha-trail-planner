@@ -4,6 +4,16 @@ using VitoshaRouter.Infrastructure.Data;
 
 namespace VitoshaRouter.Infrastructure.Import;
 
+public sealed record ImportSummary(
+    int RawVertexCount,
+    int RawSegmentCount,
+    int RawPoiCount,
+    int SccNodeCount,
+    int SccEdgeCount,
+    int SnappedPoiCount,
+    int DroppedPoiCount,
+    int DeduplicatedPoiCount);
+
 public sealed class VitoshaDataImporter
 {
     private readonly VitoshaDbContext _dbContext;
@@ -13,6 +23,32 @@ public sealed class VitoshaDataImporter
     {
         _dbContext = dbContext;
         _elevationClient = elevationClient;
+    }
+
+    public async Task<ImportSummary> RunFullImportAsync(
+        string geoJsonPath,
+        string? exclusionsPath = null,
+        string? trailheadsPath = null,
+        CancellationToken ct = default)
+    {
+        var parser = new VitoshaGeoJsonParser();
+        ExtractedGeoData extracted = await parser.ParseAsync(geoJsonPath, exclusionsPath, trailheadsPath, ct);
+
+        var (elevatedNodes, elevatedEdges) = await BuildElevatedGraphAsync(extracted, ct);
+        var (sccNodes, sccEdges) = TarjanSccFilter.ExtractLargestComponent(elevatedNodes, elevatedEdges);
+        PoiSnapResult snapResult = PoiSnapper.Snap(extracted.Pois, sccNodes);
+
+        await SaveToDatabaseAsync(sccNodes, sccEdges, snapResult.SnappedPois, ct);
+
+        return new ImportSummary(
+            extracted.Vertices.Count,
+            extracted.Segments.Count,
+            extracted.Pois.Count,
+            sccNodes.Count,
+            sccEdges.Count,
+            snapResult.SnappedPois.Count,
+            snapResult.DroppedTooFarCount,
+            snapResult.DeduplicatedCount);
     }
 
     public async Task<(List<Node> Nodes, List<Edge> Edges)> BuildElevatedGraphAsync(
