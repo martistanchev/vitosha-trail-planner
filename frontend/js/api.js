@@ -45,7 +45,7 @@ function validCoordinates(point) {
 }
 
 async function getPois() {
-    if (useMocks) demo = await import('../mocks/demo.js');
+    if (useMocks) demo = await requestJson('./mocks/routes.json');
 
     const pois = await requestJson(useMocks ? './mocks/pois.json' : apiBase + '/pois');
 
@@ -66,7 +66,18 @@ async function planRoute(request, signal) {
     let result;
 
     if (useMocks) {
-        result = await demo.plan(request, signal, pois);
+        const sample = Object.values(demo).find(({ request: saved }) => {
+            return saved.startNodeId === request.startNodeId
+                && saved.endNodeId === request.endNodeId
+                && saved.mode === request.mode
+                && saved.maxTimeMinutes === request.maxTimeMinutes
+                && saved.maxDifficultyIndex === request.maxDifficultyIndex
+                && saved.mandatoryNodeIds.length === request.mandatoryNodeIds.length
+                && saved.mandatoryNodeIds.every((id) => request.mandatoryNodeIds.includes(id));
+        });
+
+        if (!sample) throw new Error('noExample');
+        result = sample.response;
     } else {
         result = await requestJson(apiBase + '/routes/plan', {
             method: 'POST',
@@ -86,8 +97,6 @@ async function planRoute(request, signal) {
         || !request.mandatoryNodeIds.every((id) => pathNodes.some((node) => node.id === id))) {
         throw new Error('invalidData');
     }
-
-    if (useMocks && result.sketch) return result;
 
     if (!Number.isFinite(totalTimeMinutes) || totalTimeMinutes < 0
         || !Number.isFinite(totalEffortWeight) || totalEffortWeight < 0

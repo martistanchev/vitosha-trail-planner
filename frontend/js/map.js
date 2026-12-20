@@ -1,9 +1,8 @@
 const routeLines = window.L?.featureGroup();
 const routeRenderer = window.L?.canvas();
-const routeLegend = document.getElementById('route-legend');
+const popupTemplate = document.getElementById('poi-popup');
 
 let routePoints = [];
-let segmentScores = [];
 let profileMarker;
 
 function showProfileMarker(index) {
@@ -22,7 +21,7 @@ function showProfileMarker(index) {
             }),
             interactive: false,
             keyboard: false,
-            zIndexOffset: 1000
+            zIndexOffset: 2000
         });
     }
 
@@ -31,11 +30,72 @@ function showProfileMarker(index) {
 
 function initMap() {
     const map = L.map('map').setView([42.57, 23.27], 12);
+    const style = document.getElementById('map-style');
+    const hint = document.getElementById('map-fallback');
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const standard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    });
+
+    const satellite = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_satellite/{z}/{x}/{y}.jpg', {
+        maxZoom: 19,
+        attribution: '© CNES, Distribution Airbus DS, © Airbus DS, © PlanetObserver (Contains Copernicus Data) | '
+            + '© <a href="https://stadiamaps.com/attribution/">Stadia Maps</a> '
+            + '© <a href="https://openmaptiles.org/">OpenMapTiles</a> '
+            + '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    });
+
+    let hasImage = false;
+
+    satellite.on('loading', () => {
+        hasImage = false;
+    });
+
+    function changeMap() {
+        const useSatellite = style.value === 'satellite';
+
+        hint.hidden = true;
+        document.body.classList.toggle('satellite', useSatellite);
+
+        if (useSatellite) {
+            standard.remove();
+            satellite.addTo(map);
+        } else {
+            satellite.remove();
+            standard.addTo(map);
+        }
+    }
+
+    // a single missing tile shouldn't switch the whole map
+    satellite.on('tileload', () => {
+        hasImage = true;
+    });
+
+    satellite.on('load', () => {
+        if (hasImage || !map.hasLayer(satellite)) return;
+
+        style.value = 'standard';
+        changeMap();
+        hint.hidden = false;
+    });
+
+    const saved = getPreference('mapStyle', ['standard', 'satellite']);
+    style.value = saved === 'auto' ? 'satellite' : saved;
+
+    style.addEventListener('change', () => {
+        savePreference('mapStyle', style.value);
+        changeMap();
+    });
+
+    changeMap();
+
+    function resizeMarkers() {
+        map.getContainer().classList.toggle('overview', map.getZoom() < 13);
+    }
+
+    map.on('zoomend', resizeMarkers);
+    resizeMarkers();
 
     return map;
 }
@@ -52,48 +112,58 @@ function renderPois(map, pois) {
     const icon = L.divIcon({
         className: 'poi-marker',
         iconSize: [30, 30],
-        popupAnchor: [0, -15]
+        popupAnchor: [0, -4]
     });
 
     return pois.map((poi) => {
+        const title = poi.name + ' · ' + describePoi(poi);
         const marker = L.marker([poi.latitude, poi.longitude], {
             icon,
-            title: poi.name + ' · ' + describePoi(poi)
+            title,
+            riseOnHover: true
         }).addTo(map);
 
-        marker.bindPopup(() => createPoiPopup(poi, marker));
+        marker.getElement().setAttribute('aria-label', title);
+        marker.bindPopup(() => createPoiPopup(poi, marker), {
+            className: 'place-popup',
+            minWidth: 232,
+            maxWidth: 232
+        });
 
         return { marker, poi };
     });
 }
 
 function createPoiPopup(poi, marker) {
-    const popup = document.createElement('div');
+    const popup = popupTemplate.content.firstElementChild.cloneNode(true);
     const copy = translations[document.documentElement.lang];
-    const name = document.createElement('strong');
-    const description = document.createElement('p');
+    const labels = { start: copy.fromHere, stop: copy.stopHere, end: copy.toHere };
 
-    name.textContent = poi.name;
-    description.textContent = describePoi(poi);
-    popup.append(name, description);
+    popup.querySelector('.place-name').textContent = poi.name;
+    popup.querySelector('.place-category').textContent = copy.categories[poi.category] || poi.category;
+    popup.querySelector('.place-height').textContent = copy.startHeight.replace('{value}', Math.round(poi.elevationMeters));
 
-    ['start', 'end', 'stop'].forEach((role) => {
-        if (role === 'end' && roundTrip.checked) return;
+    popup.querySelectorAll('button').forEach((button) => {
+        const role = button.dataset.role;
 
-        const button = document.createElement('button');
-
-        button.type = 'button';
-        button.className = 'text-button';
-        button.textContent = copy[role];
+        button.hidden = role === 'end' && roundTrip.checked;
+        button.textContent = labels[role];
         button.disabled = !canSelectPoint(role, poi);
 
         button.addEventListener('click', () => {
             marker.closePopup();
             selectPoint(role, poi);
         });
-
-        popup.appendChild(button);
     });
+
+    // keep the popup clear of the form
+    const box = marker.getPopup();
+    const left = mobile.matches ? 8 : plannerForm.getBoundingClientRect().right + 12;
+    const top = !mobile.matches && !results.hidden ? document.getElementById('summary').getBoundingClientRect().bottom + 8 : 8;
+
+    box.options.autoPanPaddingTopLeft = [left, top];
+    box.options.autoPanPaddingBottomRight = [48, 12];
+    box.getElement().querySelector('.leaflet-popup-close-button').setAttribute('aria-label', copy.closePlace);
 
     return popup;
 }
@@ -102,87 +172,19 @@ function clearRoute() {
     routeLines.remove();
     routeLines.clearLayers();
     routePoints = [];
-    segmentScores = [];
-    routeLegend.hidden = true;
-}
-
-function showSegmentScore(line, indices) {
-    line.bindTooltip('', { sticky: true });
-
-    line.on('mouseover mousemove click', (event) => {
-        let closest = Infinity;
-        let score;
-
-        for (const index of indices) {
-            const start = map.latLngToLayerPoint(routePoints[index]);
-            const end = map.latLngToLayerPoint(routePoints[index + 1]);
-            const distance = L.LineUtil.pointToSegmentDistance(event.layerPoint, start, end);
-
-            if (distance < closest) {
-                closest = distance;
-                score = segmentScores[index];
-            }
-        }
-
-        const lang = document.documentElement.lang;
-        const value = score.toLocaleString(lang, { maximumFractionDigits: 2 });
-        line.setTooltipContent(translations[lang].segmentDifficulty + ' ' + value + '/10');
-    });
 }
 
 function renderRoute(map, result, isMobile) {
-    const { pathNodes, edgeDifficulties } = result;
     const style = getComputedStyle(map.getPane('overlayPane'));
 
-    // keep the original order for the chart
-    routePoints = pathNodes.map((node) => [
-        node.latitude,
-        node.longitude
-    ]);
+    routePoints = result.pathNodes.map((node) => [node.latitude, node.longitude]);
 
-    function drawLine(points, color, indices) {
-        const line = L.polyline(points, {
-            renderer: routeRenderer,
-            interactive: !!indices,
-            dashArray: useMocks && result.sketch ? '6 8' : null,
-            weight: parseFloat(style.strokeWidth),
-            color
-        }).addTo(routeLines);
-
-        if (indices) showSegmentScore(line, indices);
-    }
-
-    const hasDifficulties = Array.isArray(edgeDifficulties)
-        && edgeDifficulties.length === routePoints.length - 1
-        && edgeDifficulties.every((value) => Number.isFinite(value) && value >= 1 && value <= 10);
-
-    routeLegend.hidden = !hasDifficulties;
-    segmentScores = hasDifficulties ? edgeDifficulties : [];
-
-    if (hasDifficulties) {
-        const segments = { easy: [], moderate: [], hard: [] };
-
-        edgeDifficulties.forEach((value, index) => {
-            if (value < 3) {
-                segments.easy.push(index);
-            } else if (value <= 5) {
-                segments.moderate.push(index);
-            } else {
-                segments.hard.push(index);
-            }
-        });
-
-        // one layer per colour, keep separate stretches apart
-        Object.entries(segments).forEach(([level, indices]) => {
-            if (!indices.length) return;
-
-            const swatch = routeLegend.querySelector('.' + level);
-            const lines = indices.map((i) => [routePoints[i], routePoints[i + 1]]);
-            drawLine(lines, getComputedStyle(swatch).backgroundColor, indices);
-        });
-    } else {
-        drawLine(routePoints, style.stroke);
-    }
+    L.polyline(routePoints, {
+        renderer: routeRenderer,
+        interactive: false,
+        weight: parseFloat(style.strokeWidth),
+        color: style.stroke
+    }).addTo(routeLines);
 
     routeLines.addTo(map);
     map.closePopup();
@@ -205,7 +207,7 @@ function fitRoute(map, isMobile) {
         const profile = document.getElementById('profile');
 
         const top = summary.getBoundingClientRect().bottom + 24;
-        const bottom = profile.offsetHeight + routeLegend.offsetHeight + 56;
+        const bottom = profile.offsetHeight + 56;
 
         // short screens with the chart open
         const hasSpace = top + bottom + 64 <= map.getSize().y;

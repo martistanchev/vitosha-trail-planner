@@ -4,6 +4,10 @@ const translations = {
         close: 'Close settings',
         language: 'Language',
         browser: 'Browser default',
+        mapStyle: 'Map style',
+        satellite: 'Satellite',
+        standardMap: 'Standard',
+        mapFallback: 'Satellite imagery is unavailable. Showing the standard map.',
         appearance: 'Theme',
         auto: 'Automatic',
         system: 'System default',
@@ -16,7 +20,6 @@ const translations = {
         clock: 'Dark from 19:00 to 07:00 local time or when your system is dark.',
         local: 'Dark after local sunset or when your system is dark.',
         map: 'Map of Vitosha',
-        segmentDifficulty: 'Difficulty',
         startHeight: '{value} m',
         endHeight: '{value} m',
         newRoute: 'New route',
@@ -36,10 +39,14 @@ const translations = {
         planning: 'Finding a route…',
         invalidRequest: 'Check the route settings and try again.',
         timeMinimum: 'This route needs at least {value} min.',
-        difficultyMinimum: 'This route requires a difficulty limit of at least {value}/10.',
         timeExceeded: 'Minimum time is {value} min. Set the limit to at least {extra} min.',
-        difficultyExceeded: 'Minimum difficulty is {value}/10. Set the limit to at least {extra}/10.',
-        noRoute: 'No route matches your settings.',
+        noRoute: 'No route connects these places at this difficulty. Increase the limit or change the stops.',
+        fromHere: 'Start',
+        stopHere: 'Waypoint',
+        toHere: 'End',
+        closePlace: 'Close place details',
+        caseBlocked: '7. No feasible route',
+        noExample: 'This combination has no sample response. Select a demo route or use the live planner.',
         routeFailed: 'Could not load the route. Please try again.',
         distance: 'Distance',
         duration: 'Time',
@@ -102,7 +109,6 @@ const translations = {
         caseStorm: '4. Storm',
         caseFallback: '5. Backup weather',
         caseLoop: '6. Round trip',
-        sketch: 'Demo only. Dashed lines connect your places directly and do not follow trails.',
         categories: {
             hut: 'Hut',
             peak: 'Peak',
@@ -116,6 +122,10 @@ const translations = {
         close: 'Затвори настройките',
         language: 'Език',
         browser: 'Според браузъра',
+        mapStyle: 'Изглед на картата',
+        satellite: 'Сателитен',
+        standardMap: 'Стандартен',
+        mapFallback: 'Няма достъп до сателитните снимки. Показана е стандартната карта.',
         appearance: 'Тема',
         auto: 'Автоматична',
         system: 'Според системата',
@@ -128,7 +138,6 @@ const translations = {
         clock: 'Тъмна тема от 19:00 до 07:00 местно време или при тъмна системна тема.',
         local: 'Тъмна тема след местния залез или при тъмна системна тема.',
         map: 'Карта на Витоша',
-        segmentDifficulty: 'Трудност',
         startHeight: '{value} м',
         endHeight: '{value} м',
         newRoute: 'Нов маршрут',
@@ -148,10 +157,14 @@ const translations = {
         planning: 'Търсене на маршрут…',
         invalidRequest: 'Провери настройките на маршрута и опитай отново.',
         timeMinimum: 'За маршрута са нужни поне {value} мин.',
-        difficultyMinimum: 'Необходимият праг на трудност е поне {value}/10.',
         timeExceeded: 'Минималното време е {value} мин. Задай поне {extra} мин.',
-        difficultyExceeded: 'Минималната трудност е {value}/10. Задай праг поне {extra}/10.',
-        noRoute: 'Няма маршрут, който отговаря на тези условия.',
+        noRoute: 'Няма маршрут през тези точки при избраната трудност. Увеличи прага или промени точките.',
+        fromHere: 'Начало',
+        stopHere: 'Междинна',
+        toHere: 'Край',
+        closePlace: 'Затвори информацията за обекта',
+        caseBlocked: '7. Няма допустим маршрут',
+        noExample: 'Няма пример за тази комбинация. Избери примерен маршрут или използвай сървъра.',
         routeFailed: 'Маршрутът не се зареди. Опитай отново.',
         distance: 'Разстояние',
         duration: 'Време',
@@ -214,7 +227,6 @@ const translations = {
         caseStorm: '4. Буря',
         caseFallback: '5. Резервни метеоданни',
         caseLoop: '6. Кръгов маршрут',
-        sketch: 'Примерна схема. Пунктирът свързва точките директно и не следва пътеките.',
         categories: {
             hut: 'Хижа',
             peak: 'Връх',
@@ -255,7 +267,7 @@ function translateText(element) {
         if (!number || !Number.isFinite(Number(number))) return number || '';
 
         return Number(number).toLocaleString(language, {
-            maximumFractionDigits: text === 'difficultyExceeded' || text === 'timeExceeded' ? 3 : 1
+            maximumFractionDigits: text === 'timeExceeded' ? 3 : 1
         });
     }
 
@@ -280,7 +292,10 @@ function initLanguage() {
 
         markers.forEach(({ marker, poi }) => {
             const icon = marker.getElement();
-            if (icon) icon.title = poi.name + ' · ' + describePoi(poi);
+            if (icon) {
+                icon.title = poi.name + ' · ' + describePoi(poi);
+                icon.setAttribute('aria-label', icon.title);
+            }
             if (marker.isPopupOpen()) marker.getPopup().update();
         });
 

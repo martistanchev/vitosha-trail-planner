@@ -67,20 +67,25 @@ function saveLimits() {
 }
 
 function applyExample() {
-    const sample = demo.examples[example.value];
+    const sample = demo[example.value];
     if (!sample) return;
 
+    const request = sample.request;
     const getPoint = (id) => pois.find((poi) => poi.nearestNodeId === id);
 
-    selection.start = getPoint(sample.start);
-    selection.end = getPoint(sample.end);
-    selection.stops = sample.stops.map(getPoint);
-    roundTrip.checked = sample.start === sample.end;
+    selection.start = getPoint(request.startNodeId);
+    selection.end = getPoint(request.endNodeId);
+    selection.stops = request.mandatoryNodeIds.map(getPoint);
+    roundTrip.checked = request.startNodeId === request.endNodeId;
     waypoints.open = false;
 
     const selected = example.value;
 
-    setLimits(sample);
+    setLimits({
+        time: request.maxTimeMinutes,
+        difficulty: request.maxDifficultyIndex,
+        mode: request.mode
+    });
     updatePoints();
     example.value = selected;
     map.fitBounds([selection.start, ...selection.stops, selection.end].map((poi) => [
@@ -120,27 +125,24 @@ function showMessage(key, value, extra) {
 }
 
 function errorKey(error) {
-    const keys = ['timeout', 'offline', 'serverError', 'unavailableApi', 'invalidData', 'emptyPois', 'invalidRequest'];
+    const keys = ['timeout', 'offline', 'serverError', 'unavailableApi', 'invalidData', 'emptyPois', 'invalidRequest', 'noExample'];
     return keys.includes(error.message) ? error.message : 'routeFailed';
 }
 
 function showRouteError(result) {
-    const { errorCode, minPossibleTimeMinutes, minRequiredDifficultyThreshold } = result;
+    const { errorCode, minPossibleTimeMinutes } = result;
 
     if (errorCode === 'TIME_LIMIT_EXCEEDED' && Number.isFinite(minPossibleTimeMinutes)) {
         const minutes = Math.ceil(minPossibleTimeMinutes);
         showMessage(minutes === minPossibleTimeMinutes ? 'timeMinimum' : 'timeExceeded', minPossibleTimeMinutes, minutes);
-    } else if (errorCode === 'DIFFICULTY_EXCEEDED' && Number.isFinite(minRequiredDifficultyThreshold)) {
-        const limit = Math.ceil(minRequiredDifficultyThreshold * 2) / 2;
-        showMessage(limit === minRequiredDifficultyThreshold ? 'difficultyMinimum' : 'difficultyExceeded', minRequiredDifficultyThreshold, limit);
     } else if (['INVALID_REQUEST', 'INVALID_NODES', 'INVALID_MANDATORY_NODE', 'TOO_MANY_MANDATORY_POIS'].includes(errorCode)) {
         showMessage('invalidRequest');
     } else if (errorCode === 'NO_FEASIBLE_EFFORT_ROUTE') {
         showMessage('noEffortRoute');
-    } else if (errorCode === 'PATH_RECONSTRUCTION_ERROR') {
-        showMessage('routeFailed');
-    } else {
+    } else if (errorCode === 'NO_ROUTE_FOUND') {
         showMessage('noRoute');
+    } else {
+        showMessage('routeFailed');
     }
 }
 
@@ -211,7 +213,7 @@ async function submitRoute(event) {
         const points = renderResults(result);
         document.body.classList.add('show-result');
 
-        if (useMocks) showMessage(result.sketch ? 'sketch' : 'demo');
+        if (useMocks) showMessage('demo');
 
         if (mobile.matches) {
             document.getElementById('edit').focus({ preventScroll: true });
@@ -236,7 +238,7 @@ async function submitRoute(event) {
         routeTotals.hidden = true;
         document.body.classList.remove('show-result');
         showMessage(errorKey(error));
-        retryRoute.hidden = error.message === 'invalidRequest';
+        retryRoute.hidden = ['invalidRequest', 'noExample'].includes(error.message);
     } finally {
         if (pending === controller) {
             pending = null;
@@ -269,6 +271,12 @@ async function loadPois() {
     loader.hidden = true;
     document.getElementById('examples').hidden = !useMocks;
     initPointSelection();
+
+    if (useMocks) {
+        example.value = 'fast';
+        applyExample();
+    }
+
     setLoading(false);
 }
 
@@ -295,7 +303,7 @@ function initPlanner() {
             saveLimits();
         }
     });
-    example.addEventListener('change', applyExample);
+    if (useMocks) example.addEventListener('change', applyExample);
 
     document.getElementById('edit').addEventListener('click', () => {
         clearResults();

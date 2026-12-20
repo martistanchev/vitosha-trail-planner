@@ -104,6 +104,88 @@ main,
     top: 51%;
 }
 
+/* point popup */
+#map .place-popup {
+    margin-bottom: 12px;
+}
+
+#map .place-popup .leaflet-popup-content-wrapper {
+    padding: 14px 16px 21px;
+    border-radius: 24px;
+    box-shadow: none;
+    -webkit-mask-image: radial-gradient(ellipse 32px 10px at 50% 100%, transparent 94%, #000 100%);
+    mask-image: radial-gradient(ellipse 32px 10px at 50% 100%, transparent 94%, #000 100%);
+}
+
+#map .place-popup .leaflet-popup-content {
+    margin: 0;
+    font: 14px/1.35 Inter, Arial, sans-serif;
+}
+
+#map .place-popup .leaflet-popup-tip-container {
+    display: none;
+}
+
+#map .place-popup .leaflet-popup-close-button {
+    width: 32px;
+    height: 32px;
+    top: 5px;
+    right: 6px;
+    font: 22px/32px Arial, sans-serif;
+    border-radius: 50%;
+}
+
+.place-name {
+    display: block;
+    padding-right: 22px;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.place-info,
+.place-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.place-info {
+    margin: 5px 0 12px;
+    font-size: 12px;
+}
+
+.place-height {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+}
+
+.place-height::before {
+    content: "";
+    width: 16px;
+    height: 14px;
+    background-color: currentColor;
+    -webkit-mask: url('../assets/icons/difficulty.svg') center / contain no-repeat;
+    mask: url('../assets/icons/difficulty.svg') center / contain no-repeat;
+}
+
+.place-actions button {
+    flex: 1;
+    min-height: 35px;
+    padding: 0 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.place-actions [data-role="stop"] {
+    flex: 1.5;
+}
+
 /* planner */
 .planner {
     min-height: 0;
@@ -347,34 +429,6 @@ main,
 
 #retry-route {
     margin-bottom: -8px;
-}
-
-/* route legend */
-.route-legend {
-    display: flex;
-    align-items: center;
-    align-self: flex-end;
-    flex-shrink: 0;
-    gap: 16px;
-    margin: auto 0 12px;
-    padding: 10px 16px;
-    font-size: 13px;
-}
-
-.route-legend span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.route-legend i {
-    width: 18px;
-    height: 5px;
-    border-radius: 4px;
-}
-
-.route-legend:not([hidden]) + .profile {
-    margin-top: 0;
 }
 
 /* elevation */

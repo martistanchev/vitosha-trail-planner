@@ -6,14 +6,20 @@ const canvas = document.getElementById('elevation-chart');
 
 let elevationChart;
 
-function getElevationProfile(nodes) {
+function getElevationProfile(result) {
+    const { pathNodes, elevationProfile } = result;
+    const hasProfile = Array.isArray(elevationProfile)
+        && elevationProfile.length === pathNodes.length
+        && elevationProfile.every((point) => Number.isFinite(point?.distanceMeters)
+            && Number.isFinite(point.elevationMeters));
+
     let meters = 0;
     let ascent = 0;
     let descent = 0;
 
-    const points = nodes.map((node, index) => {
+    const points = pathNodes.map((node, index) => {
         if (index > 0) {
-            const previous = nodes[index - 1];
+            const previous = pathNodes[index - 1];
             const change = node.elevationMeters - previous.elevationMeters;
 
             if (change > 0) {
@@ -22,16 +28,20 @@ function getElevationProfile(nodes) {
                 descent -= change;
             }
 
-            meters += map.distance(
-                [previous.latitude, previous.longitude],
-                [node.latitude, node.longitude]
-            );
+            if (!hasProfile) {
+                meters += map.distance(
+                    [previous.latitude, previous.longitude],
+                    [node.latitude, node.longitude]
+                );
+            }
         }
 
-        return {
-            x: meters / 1000,
-            y: node.elevationMeters
-        };
+        if (hasProfile) {
+            const point = elevationProfile[index];
+            return { x: point.distanceMeters / 1000, y: point.elevationMeters };
+        }
+
+        return { x: meters / 1000, y: node.elevationMeters };
     });
 
     return { points, ascent, descent };
@@ -66,25 +76,17 @@ function renderResults(result) {
     order.hidden = !names.length;
     if (names.length) setText(order, 'via', names.join(' → '));
 
-    const { points, ascent, descent } = getElevationProfile(pathNodes);
+    const { points, ascent, descent } = getElevationProfile(result);
     const distance = Number.isFinite(result.distanceMeters) ? result.distanceMeters / 1000 : points.at(-1).x;
     const gain = Number.isFinite(result.elevationGainMeters) ? result.elevationGainMeters : ascent;
-    const sketch = useMocks && result.sketch;
 
     setResultValue('distanceValue', distance);
     setResultValue('ascentValue', Math.round(gain));
     setResultValue('descentValue', Math.round(descent));
 
-    for (const key of ['timeValue', 'difficultyValue', 'effortValue']) {
-        const cell = results.querySelector('[data-text="' + key + '"]').closest('dd');
-        cell.parentElement.hidden = sketch;
-    }
-
-    if (!sketch) {
-        setResultValue('timeValue', Math.ceil(totalTimeMinutes));
-        setResultValue('difficultyValue', maxEdgeDifficulty);
-        setResultValue('effortValue', totalEffortWeight);
-    }
+    setResultValue('timeValue', Math.ceil(totalTimeMinutes));
+    setResultValue('difficultyValue', maxEdgeDifficulty);
+    setResultValue('effortValue', totalEffortWeight);
 
     setResultValue('startHeight', points[0].y);
     setResultValue('endHeight', points.at(-1).y);
@@ -165,13 +167,7 @@ function renderElevation(points) {
                 external: syncProfileMarker,
                 callbacks: {
                     title: ([item]) => formatDistance(item.parsed.x),
-                    label: (item) => formatHeight(item.parsed.y),
-                    afterLabel: (item) => {
-                        const score = segmentScores[item.dataIndex - 1];
-                        if (score == null) return '';
-
-                        return copy.segmentDifficulty + ' ' + km.format(score) + '/10';
-                    }
+                    label: (item) => formatHeight(item.parsed.y)
                 }
             }
         },

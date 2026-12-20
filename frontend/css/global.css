@@ -62,12 +62,6 @@ button:disabled {
     cursor: wait;
 }
 
-.leaflet-popup .text-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.45;
-    text-decoration: none;
-}
-
 summary {
     list-style: none;
 }
@@ -250,14 +244,6 @@ input[type="checkbox"] {
     gap: 8px;
     min-height: 32px;
     cursor: pointer;
-}
-
-.leaflet-container a {
-    color: #000;
-}
-
-.leaflet-container .leaflet-control-attribution {
-    background: transparent;
 }
 
 @media (hover: hover) {
