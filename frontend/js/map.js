@@ -168,7 +168,6 @@ function createPoiPopup(poi, marker) {
         });
     });
 
-    // keep the popup clear of the form
     const box = marker.getPopup();
     const left = mobile.matches ? 8 : plannerForm.getBoundingClientRect().right + 12;
     const top = !mobile.matches && !results.hidden ? document.getElementById('summary').getBoundingClientRect().bottom + 8 : 8;
@@ -212,7 +211,6 @@ function fitRoute(map, isMobile) {
         animate: false
     };
 
-    // leave space for desktop panels
     if (!isMobile) {
         const planner = document.getElementById('planner');
         const summary = document.getElementById('summary');

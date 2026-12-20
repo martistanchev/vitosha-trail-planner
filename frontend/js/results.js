@@ -64,7 +64,6 @@ function renderResults(result) {
     const stops = new Map(selection.stops.map((poi) => [poi.nearestNodeId, poi.name]));
     const names = [];
 
-    // the server can change the order
     pathNodes.forEach((node) => {
         if (stops.has(node.id)) {
             names.push(stops.get(node.id));
@@ -106,7 +105,6 @@ function syncProfileMarker({ tooltip }) {
         return;
     }
 
-    // chart and route use the same node order
     showProfileMarker(point.dataIndex);
 }
 
@@ -215,7 +213,6 @@ function refreshElevation() {
 
 profilePanel.addEventListener('toggle', refreshElevation);
 
-// tap outside the chart to clear the selection
 document.addEventListener('pointerdown', (event) => {
     if (event.target !== canvas && !results.hidden) {
         clearProfilePosition();

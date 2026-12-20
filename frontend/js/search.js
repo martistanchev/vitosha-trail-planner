@@ -106,7 +106,6 @@ function initSearch(role) {
         item.scrollIntoView({ block: 'nearest' });
     });
 
-    // keep the input focused until the click
     list.addEventListener('mousedown', (event) => event.preventDefault());
     list.addEventListener('click', (event) => {
         const item = event.target.closest('[data-index]');

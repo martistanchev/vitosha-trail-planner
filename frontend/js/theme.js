@@ -1,4 +1,3 @@
-/* solar altitude using the day of the year and UTC time, not always on point!!! */
 function isNight(date, coordinates) {
     if (!coordinates) {
         const hour = date.getHours();
@@ -12,7 +11,6 @@ function isNight(date, coordinates) {
     const angle = (day - 81) * 2 * Math.PI / 365;
     const declination = 23.44 * radians * Math.sin(angle);
 
-    //clock time for the difference between mean and apparent solar time. test?
     const correction = 9.87 * Math.sin(2 * angle) - 7.53 * Math.cos(angle) - 1.5 * Math.sin(angle);
     const utcMinutes = date.getUTCHours() * 60 + date.getUTCMinutes();
     const hourAngle = ((utcMinutes + correction) / 4 + longitude - 180) * radians;
@@ -59,7 +57,6 @@ function initTheme() {
         setHint('unavailable');
     }
 
-    // only ask on user click coord stay in memory until the page close
     locationButton.addEventListener('click', () => {
         if (!navigator.geolocation) {
             locationFailed();
