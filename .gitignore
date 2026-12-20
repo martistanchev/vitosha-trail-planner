@@ -119,6 +119,8 @@ ipch/
 *.cachefile
 *.VC.db
 /data/weather-cache.db*
+/data/elevation-cache.json*
+/data/vitosha.db.tmp
 *.VC.VC.opendb
 
 # Visual Studio profiler
