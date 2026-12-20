@@ -1,8 +1,10 @@
 ﻿using System.Text.Json.Serialization;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Options;
 using VitoshaRouter.Application;
 using VitoshaRouter.Application.Interfaces;
 using VitoshaRouter.Domain.Models;
+using VitoshaRouter.Infrastructure.Data;
 using VitoshaRouter.Infrastructure.Import;
 using VitoshaRouter.Infrastructure.Weather;
 
@@ -39,12 +41,29 @@ builder.Services.AddHttpClient<IWeatherService, CachedWeatherService>((services,
     client.BaseAddress = new Uri("https://api.open-meteo.com/v1/");
     client.Timeout = TimeSpan.FromMilliseconds(services.GetRequiredService<IOptions<WeatherOptions>>().Value.TimeoutMs);
 });
+builder.Services.AddSingleton<IGraphRepository>(services =>
+{
+    IConfiguration configuration = services.GetRequiredService<IConfiguration>();
+    IHostEnvironment environment = services.GetRequiredService<IHostEnvironment>();
+
+    string connectionString = configuration.GetConnectionString("VitoshaDb")
+        ?? throw new InvalidOperationException("Missing connection string 'VitoshaDb'.");
+
+    string dataSource = new SqliteConnectionStringBuilder(connectionString).DataSource;
+    string databasePath = Path.IsPathRooted(dataSource)
+        ? dataSource
+        : Path.GetFullPath(dataSource, environment.ContentRootPath);
+
+    return new SqliteGraphRepository(databasePath);
+});
 builder.Services.AddSingleton<ModeARoutePlanner>();
 builder.Services.AddSingleton<ModeBRoutePlanner>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.Services.GetRequiredService<IGraphRepository>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
