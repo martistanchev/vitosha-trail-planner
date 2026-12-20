@@ -132,6 +132,71 @@ public class GraphTopologyTests
     }
 
     [Fact]
+    public void ElevationSmootherReducesDemStaircaseSpikeAndPreservesSymmetry()
+    {
+        var nodes = new List<Node>
+        {
+            new() { Id = 1, OsmId = 1, Latitude = 42.5800, Longitude = 23.2900, ElevationMeters = 1500.0 },
+            new() { Id = 2, OsmId = 2, Latitude = 42.5804, Longitude = 23.2900, ElevationMeters = 1500.0 },
+            new() { Id = 3, OsmId = 3, Latitude = 42.5805, Longitude = 23.2900, ElevationMeters = 1530.0 },
+            new() { Id = 4, OsmId = 4, Latitude = 42.5809, Longitude = 23.2900, ElevationMeters = 1530.0 }
+        };
+
+        var edges = new List<Edge>
+        {
+            new() { Id = 1, FromNodeId = 1, ToNodeId = 2, LengthMeters = 50.0, ElevationDeltaMeters = 0.0, Slope = 0.0, TrailClass = TrailClass.ForestPathBelow1800m },
+            new() { Id = 2, FromNodeId = 2, ToNodeId = 1, LengthMeters = 50.0, ElevationDeltaMeters = 0.0, Slope = 0.0, TrailClass = TrailClass.ForestPathBelow1800m },
+            new() { Id = 3, FromNodeId = 2, ToNodeId = 3, LengthMeters = 10.0, ElevationDeltaMeters = 30.0, Slope = 3.0, TrailClass = TrailClass.ForestPathBelow1800m },
+            new() { Id = 4, FromNodeId = 3, ToNodeId = 2, LengthMeters = 10.0, ElevationDeltaMeters = -30.0, Slope = -3.0, TrailClass = TrailClass.ForestPathBelow1800m },
+            new() { Id = 5, FromNodeId = 3, ToNodeId = 4, LengthMeters = 50.0, ElevationDeltaMeters = 0.0, Slope = 0.0, TrailClass = TrailClass.ForestPathBelow1800m },
+            new() { Id = 6, FromNodeId = 4, ToNodeId = 3, LengthMeters = 50.0, ElevationDeltaMeters = 0.0, Slope = 0.0, TrailClass = TrailClass.ForestPathBelow1800m }
+        };
+
+        var (smoothedNodes, smoothedEdges) = ElevationSmoother.Smooth(nodes, edges);
+
+        Assert.Equal(4, smoothedNodes.Count);
+        Assert.Equal(6, smoothedEdges.Count);
+
+        Edge stepUp = Assert.Single(smoothedEdges, e => e.FromNodeId == 2 && e.ToNodeId == 3);
+        Edge stepDown = Assert.Single(smoothedEdges, e => e.FromNodeId == 3 && e.ToNodeId == 2);
+
+        Assert.InRange(stepUp.Slope, 0.01, 0.5);
+        Assert.Equal(-stepUp.ElevationDeltaMeters, stepDown.ElevationDeltaMeters);
+        Assert.Equal(-stepUp.Slope, stepDown.Slope);
+        Assert.True(smoothedNodes[0].ElevationMeters < smoothedNodes[1].ElevationMeters);
+        Assert.True(smoothedNodes[1].ElevationMeters < smoothedNodes[2].ElevationMeters);
+        Assert.True(smoothedNodes[2].ElevationMeters < smoothedNodes[3].ElevationMeters);
+    }
+
+    [Fact]
+    public void ElevationSmootherPreservesFlatElevationsAndIsolatesDisconnectedComponents()
+    {
+        var nodes = new List<Node>
+        {
+            new() { Id = 1, OsmId = 1, Latitude = 42.5800, Longitude = 23.2900, ElevationMeters = 2000.0 },
+            new() { Id = 2, OsmId = 2, Latitude = 42.5805, Longitude = 23.2900, ElevationMeters = 2000.0 },
+            new() { Id = 3, OsmId = 3, Latitude = 42.5801, Longitude = 23.2901, ElevationMeters = 1000.0 },
+            new() { Id = 4, OsmId = 4, Latitude = 42.5806, Longitude = 23.2901, ElevationMeters = 1000.0 }
+        };
+
+        var edges = new List<Edge>
+        {
+            new() { Id = 1, FromNodeId = 1, ToNodeId = 2, LengthMeters = 50.0, TrailClass = TrailClass.RockyOrRidgeAbove1800m, IsExposedRidge = true },
+            new() { Id = 2, FromNodeId = 2, ToNodeId = 1, LengthMeters = 50.0, TrailClass = TrailClass.RockyOrRidgeAbove1800m, IsExposedRidge = true },
+            new() { Id = 3, FromNodeId = 3, ToNodeId = 4, LengthMeters = 50.0, TrailClass = TrailClass.ForestPathBelow1800m },
+            new() { Id = 4, FromNodeId = 4, ToNodeId = 3, LengthMeters = 50.0, TrailClass = TrailClass.ForestPathBelow1800m }
+        };
+
+        var (smoothedNodes, smoothedEdges) = ElevationSmoother.Smooth(nodes, edges);
+
+        Assert.Equal(2000.0, smoothedNodes.Single(n => n.Id == 1).ElevationMeters);
+        Assert.Equal(2000.0, smoothedNodes.Single(n => n.Id == 2).ElevationMeters);
+        Assert.Equal(1000.0, smoothedNodes.Single(n => n.Id == 3).ElevationMeters);
+        Assert.Equal(1000.0, smoothedNodes.Single(n => n.Id == 4).ElevationMeters);
+        Assert.All(smoothedEdges, e => Assert.Equal(0.0, e.Slope));
+    }
+
+    [Fact]
     public async Task RunFullImportAsyncFiltersToSccSnapsPoisAndPersistsDatabase()
     {
         const string geoJson = """
