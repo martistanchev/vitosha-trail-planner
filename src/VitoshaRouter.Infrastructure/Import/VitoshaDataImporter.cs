@@ -36,16 +36,17 @@ public sealed class VitoshaDataImporter
 
         var (elevatedNodes, elevatedEdges) = await BuildElevatedGraphAsync(extracted, ct);
         var (sccNodes, sccEdges) = TarjanSccFilter.ExtractLargestComponent(elevatedNodes, elevatedEdges);
-        PoiSnapResult snapResult = PoiSnapper.Snap(extracted.Pois, sccNodes);
+        var (smoothedNodes, smoothedEdges) = ElevationSmoother.Smooth(sccNodes, sccEdges);
+        PoiSnapResult snapResult = PoiSnapper.Snap(extracted.Pois, smoothedNodes);
 
-        await SaveToDatabaseAsync(sccNodes, sccEdges, snapResult.SnappedPois, ct);
+        await SaveToDatabaseAsync(smoothedNodes, smoothedEdges, snapResult.SnappedPois, ct);
 
         return new ImportSummary(
             extracted.Vertices.Count,
             extracted.Segments.Count,
             extracted.Pois.Count,
-            sccNodes.Count,
-            sccEdges.Count,
+            smoothedNodes.Count,
+            smoothedEdges.Count,
             snapResult.SnappedPois.Count,
             snapResult.DroppedTooFarCount,
             snapResult.DeduplicatedCount);

@@ -152,6 +152,39 @@ public class VitoshaDataImporterTests
     }
 
     [Fact]
+    public async Task ElevationClientFailsFastWhenRetryAfterExceedsCap()
+    {
+        int callCount = 0;
+        var recordedDelays = new List<TimeSpan>();
+
+        using var handler = new StubHttpMessageHandler((_, _) =>
+        {
+            callCount++;
+            var rateLimited = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+            rateLimited.Headers.RetryAfter = new RetryConditionHeaderValue(TimeSpan.FromMinutes(30));
+            return Task.FromResult(rateLimited);
+        });
+
+        using var httpClient = new HttpClient(handler);
+        var client = new OpenMeteoElevationClient(
+            httpClient,
+            delayAsync: (delay, _) =>
+            {
+                recordedDelays.Add(delay);
+                return Task.CompletedTask;
+            });
+
+        var vertices = new Dictionary<long, (double, double)>
+        {
+            [1] = (42.58, 23.29)
+        };
+
+        await Assert.ThrowsAsync<HttpRequestException>(() => client.GetElevationsAsync(vertices));
+        Assert.Equal(1, callCount);
+        Assert.Empty(recordedDelays);
+    }
+
+    [Fact]
     public async Task ImporterBuildsDirectedEdgesWithOppositeSlopesAndSavesToSqlite()
     {
         long keyA = VitoshaGeoJsonParser.PackCoordinateKey(42.5800, 23.2900);

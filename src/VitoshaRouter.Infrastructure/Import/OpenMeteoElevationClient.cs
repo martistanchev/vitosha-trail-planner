@@ -21,6 +21,8 @@ public sealed class OpenMeteoElevationClient
 
     private static readonly TimeSpan DefaultBatchDelay = TimeSpan.FromMilliseconds(200);
 
+    private static readonly TimeSpan MaxRetryDelay = TimeSpan.FromSeconds(60);
+
     private readonly HttpClient _httpClient;
     private readonly string? _cachePath;
     private readonly TimeSpan _batchDelay;
@@ -153,6 +155,11 @@ public sealed class OpenMeteoElevationClient
                 }
 
                 retryDelay = GetRetryDelay(response, attempt);
+
+                if (retryDelay > MaxRetryDelay)
+                {
+                    response.EnsureSuccessStatusCode();
+                }
             }
 
             await _delayAsync(retryDelay, ct);
